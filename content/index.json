@@ -140,26 +140,20 @@
         {
           "id": "dev-use-cases",
           "title": "Casos de uso de IA para desarrolladores",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/"
         },
         {
           "id": "unit-tests",
           "title": "Tests unitarios con Copilot",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/"
         },
         {
-          "id": "copilot-js",
-          "title": "Copilot con JavaScript",
-          "status": "soon",
+          "id": "copilot-js-python",
+          "title": "Copilot con JavaScript y Python",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/introduction-copilot-javascript/"
-        },
-        {
-          "id": "copilot-python",
-          "title": "Copilot con Python",
-          "status": "soon",
-          "learn": "https://learn.microsoft.com/training/modules/introduction-copilot-python/"
         }
       ]
     },
