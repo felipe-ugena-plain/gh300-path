@@ -37,7 +37,7 @@
         {
           "id": "advanced-features",
           "title": "Funciones avanzadas de Copilot",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/advanced-github-copilot/"
         },
         {
@@ -61,7 +61,7 @@
         {
           "id": "management",
           "title": "Gestión y personalización en la organización",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/"
         },
         {
@@ -124,7 +124,7 @@
         {
           "id": "prompt-engineering",
           "title": "Introducción al prompt engineering con Copilot",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/"
         }
       ]

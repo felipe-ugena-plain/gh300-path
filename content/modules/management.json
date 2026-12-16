@@ -1,0 +1,234 @@
+[
+ {
+  "t": "mc",
+  "tema": "Protecciones contractuales",
+  "ref": "protecciones-contractuales-y-codigo-publico",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/3-github-copilot-contractual-protections-disabling-matching-public-code",
+  "q": "Una empresa con Copilot Business tiene \"Suggestions matching public code\" en Allow. Un tercero reclama por una sugerencia que infringe su propiedad intelectual. ¿Se aplica la indemnización de GitHub?",
+  "o": [
+   "Sí, siempre en Business",
+   "No: para que GitHub asuma la responsabilidad legal, el ajuste debe estar en Block",
+   "Solo si el repo es privado",
+   "Solo en Copilot Pro+"
+  ],
+  "a": 1,
+  "e": "La indemnización de IP requiere Business/Enterprise y el filtro de código público en Block."
+ },
+ {
+  "t": "mc",
+  "tema": "Código público",
+  "ref": "suggestions-matching-public-code",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/3-github-copilot-contractual-protections-disabling-matching-public-code",
+  "q": "Un desarrollador con un seat de la organización quiere cambiar \"Suggestions matching public code\" a Allow en su configuración personal, pero no puede. ¿Por qué?",
+  "o": [
+   "Necesita Copilot Pro+",
+   "El ajuste está bloqueado y refleja la policy de la organización",
+   "Debe esperar 30 minutos",
+   "Solo se puede cambiar desde la CLI"
+  ],
+  "a": 1,
+  "e": "Solo quien paga su propio plan (Free, Pro, Pro+) cambia este ajuste personalmente, y el cambio es inmediato."
+ },
+ {
+  "t": "multi",
+  "tema": "Planes",
+  "ref": "planes-que-se-puede-gestionar",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/2-explore-github-copilot-plans-associated-management-customization-features",
+  "q": "¿Qué funciones aparecen en Business y Enterprise pero no en Free/Pro según la tabla de Learn? (Elige tres)",
+  "o": [
+   "Content exclusions",
+   "Indemnización de IP",
+   "Datos excluidos del entrenamiento por defecto",
+   "Filtro de código público"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "El filtro de código público está en todos los planes."
+ },
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "planes-que-se-puede-gestionar",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/2-explore-github-copilot-plans-associated-management-customization-features",
+  "q": "Tu empresa quiere adjuntar knowledge bases al chat y adaptar las conversaciones a su código privado. ¿Qué plan lo incluye y qué requiere?",
+  "o": [
+   "Business, sin requisitos",
+   "Enterprise, que requiere GitHub Enterprise Cloud",
+   "Pro+, con SSO",
+   "Free, con extensiones"
+  ],
+  "a": 1,
+  "e": "Las knowledge bases y la personalización con el código privado son exclusivas de Enterprise."
+ },
+ {
+  "t": "mc",
+  "tema": "Content exclusions",
+  "ref": "content-exclusions",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/4-manage-content-exclusions",
+  "q": "Tu organización excluye `/config/secrets.yml`. Un colaborador externo, con acceso al repo pero que no pertenece a la organización, sigue recibiendo sugerencias que usan ese archivo. ¿Por qué?",
+  "o": [
+   "Es un bug",
+   "Las exclusiones solo se aplican a los miembros de la organización que las configura",
+   "Las exclusiones solo afectan al Chat",
+   "Hay que esperar 24 horas"
+  ],
+  "a": 1,
+  "e": "Su alcance son los miembros con Business o Enterprise de esa organización."
+ },
+ {
+  "t": "mc",
+  "tema": "Content exclusions",
+  "ref": "content-exclusions",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/4-manage-content-exclusions",
+  "q": "En VS Code, un usuario con exclusiones activas pregunta usando `@github` y la respuesta usa contenido de un archivo excluido. ¿Qué explica Learn?",
+  "o": [
+   "Es imposible",
+   "Las exclusiones no se aplican al usar el participant @github en VS Code y Visual Studio",
+   "El usuario tiene permisos de administrador",
+   "El archivo era público"
+  ],
+  "a": 1,
+  "e": "Es una de las limitaciones documentadas en el módulo."
+ },
+ {
+  "t": "mc",
+  "tema": "Content exclusions",
+  "ref": "content-exclusions",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot",
+  "q": "Acabas de añadir una exclusión y un desarrollador, con el IDE abierto desde por la mañana, aún recibe sugerencias en ese archivo. ¿Qué haces?",
+  "o": [
+   "Revocar su seat",
+   "Esperar hasta 30 minutos o recargar los ajustes de content exclusion en el IDE",
+   "Reinstalar Git",
+   "Cambiar la exclusión a nivel de enterprise"
+  ],
+  "a": 1,
+  "e": "En IDEs con los ajustes ya cargados, los cambios pueden tardar hasta 30 minutos."
+ },
+ {
+  "t": "mc",
+  "tema": "Content exclusions",
+  "ref": "content-exclusions",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot",
+  "q": "¿Cómo verificas en el IDE que un archivo está excluido?",
+  "o": [
+   "El archivo aparece en rojo",
+   "El icono de Copilot en la barra de estado tiene una línea diagonal; al pasar el ratón ves si lo desactivó la organización o el repositorio",
+   "Aparece un aviso en el terminal",
+   "No hay forma de saberlo"
+  ],
+  "a": 1,
+  "e": "Es la verificación que propone Learn."
+ },
+ {
+  "t": "mc",
+  "tema": "Content exclusions",
+  "ref": "content-exclusions",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/4-manage-content-exclusions",
+  "q": "Tras excluir un archivo de configuración crítico, Copilot sugiere código que ya no encaja con esa configuración. ¿Qué explica Learn?",
+  "o": [
+   "Es un fallo de la extensión",
+   "Excluir archivos reduce el contexto y puede empeorar la precisión de las sugerencias",
+   "Las exclusiones cambian el modelo",
+   "Hay que activar el filtro de código público"
+  ],
+  "a": 1,
+  "e": "Hay que equilibrar protección y contexto."
+ },
+ {
+  "t": "mc",
+  "tema": "Troubleshooting",
+  "ref": "problemas-habituales",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot",
+  "q": "Tras una actualización del IDE, un desarrollador deja de recibir sugerencias en todos los archivos. Tiene conexión y no hay exclusiones. ¿Qué causa cita Learn?",
+  "o": [
+   "Ha caducado la indemnización",
+   "Una extensión de Copilot desactualizada o una incompatibilidad del IDE",
+   "El repo es demasiado grande",
+   "El filtro de código público está en Block"
+  ],
+  "a": 1,
+  "e": "Solución: actualizar la extensión y verificar la compatibilidad del IDE."
+ },
+ {
+  "t": "multi",
+  "tema": "Troubleshooting",
+  "ref": "problemas-habituales",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/5-troubleshoot-common-issues-with-github-copilot",
+  "q": "¿Qué recomienda Learn ante sugerencias poco útiles? (Elige tres)",
+  "o": [
+   "Comentarios descriptivos y nombres con significado",
+   "Usar Ctrl+Enter en VS Code para ver más sugerencias",
+   "Probar prompts más largos o detallados",
+   "Desactivar el filtro de código público"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "Más contexto y mejores prompts."
+ },
+ {
+  "t": "fill",
+  "tema": "Audit log",
+  "ref": "policies-audit-log-y-api",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-audit-logs",
+  "q": "Completa el filtro del audit log para ver los eventos de Copilot: action:______",
+  "a": [
+   "copilot"
+  ],
+  "e": "El audit log registra eventos administrativos (copilot.*), no prompts."
+ },
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "planes-que-se-puede-gestionar",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/2-explore-github-copilot-plans-associated-management-customization-features",
+  "q": "Un estudiante universitario verificado quiere usar Copilot. ¿Qué indica Learn?",
+  "o": [
+   "Debe pagar Pro",
+   "Tiene Copilot Student gratis",
+   "Solo puede usar Free con 50 completados",
+   "Necesita una organización"
+  ],
+  "a": 1,
+  "e": "Los profesores y los mantenedores de proyectos open source populares pueden tener Pro gratis."
+ },
+ {
+  "t": "tf",
+  "tema": "Policies",
+  "ref": "policies-audit-log-y-api",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies",
+  "q": "Si la enterprise fija una policy de Copilot, una organización de esa enterprise puede sobrescribirla con un valor distinto.",
+  "a": false,
+  "e": "La policy de enterprise prevalece; la organización solo decide donde la enterprise se lo permite."
+ },
+ {
+  "t": "mc",
+  "tema": "Audit log",
+  "ref": "policies-audit-log-y-api",
+  "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-audit-logs",
+  "q": "Seguridad pide los prompts que un desarrollador envió a Copilot hace dos semanas y quién le asignó el seat. ¿Qué puede darte el audit log de la organización?",
+  "o": [
+   "Las dos cosas",
+   "Solo la asignación del seat (eventos administrativos, 180 días); los prompts no se registran",
+   "Solo los prompts",
+   "Nada, el audit log no incluye eventos de Copilot"
+  ],
+  "a": 1,
+  "e": "El audit log registra cambios de ajustes, policies y seats, no los datos de sesión del cliente."
+ },
+ {
+  "t": "tf",
+  "tema": "Policies",
+  "ref": "policies-audit-log-y-api",
+  "url": "https://docs.github.com/en/copilot/concepts/enterprise/policies",
+  "q": "Una organización puede permitir Copilot CLI sin permitir la GitHub Copilot app, porque tienen policies de cliente independientes.",
+  "a": true,
+  "e": "Son policies separadas e independientes."
+ }
+]
