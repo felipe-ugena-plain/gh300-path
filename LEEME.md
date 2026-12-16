@@ -28,18 +28,19 @@ manifest.webmanifest    instalación como app
 icons/
 content/
   index.json            dominios y módulos (status "ready" o "soon")
-  bank-en.json          banco de preguntas en inglés por dominio (para práctica y simulacro)
   modules/
-    m1a.md / m1a.json   lectura en Markdown y preguntas del módulo
-    m1b.md / m1b.json
+    <id>.md             lectura en Markdown
+    <id>.json           preguntas en español
+    <id>.en.json        las mismas preguntas en inglés
 validate.js             comprueba el contenido: node validate.js
 ```
 
 ## Añadir o ampliar contenido
 
 1. Escribe la lectura en `content/modules/<id>.md` y las preguntas en `content/modules/<id>.json`.
-2. En `content/index.json`, pon el módulo con `"status": "ready"`.
-3. Ejecuta `node validate.js`, haz commit y push. La app carga el contenido nuevo la próxima vez que se abra con conexión.
+2. Añade la traducción al inglés en `content/modules/<id>.en.json`: un elemento por pregunta, en el mismo orden, con `q`, `e`, y `o` o `p` con el mismo número de opciones (y `a` solo en las de tipo `fill`). El simulacro usa el inglés por defecto.
+3. En `content/index.json`, pon el módulo con `"status": "ready"`.
+4. Ejecuta `node validate.js`, haz commit y push. La app carga el contenido nuevo la próxima vez que se abra con conexión.
 
 Formato de pregunta (`tema` agrupa la evaluación; `ref` es el título de la sección de la lectura, en minúsculas, sin acentos y con guiones; `url` es la fuente oficial que respalda la respuesta):
 

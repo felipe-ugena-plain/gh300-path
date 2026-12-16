@@ -134,6 +134,10 @@ label.chk{display:flex;gap:10px;align-items:center;font-weight:700;margin:6px 0 
 label.chk input{width:22px;height:22px}
 .note{font-size:13px;color:var(--mute)}
 .msg{font-weight:800;margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px;font-size:14px;font-weight:700;color:var(--mute)}
+.seg span{margin-right:4px}
+.seg button{min-height:38px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:14px}
+.seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none}}
 @media(max-width:600px){.top .stat span.l{display:none}.tf{grid-template-columns:1fr}.mgrid .opt{padding:10px;font-size:14px}.prose{font-size:16px}.tbl table{font-size:14px}}
 </style>
@@ -290,27 +294,30 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('online', () => syncNow());
 
 // ---------- contenido ----------
-let IDX, DOM = {}, MODS = {}, BANK = {}, ALLQ = [], QS = {};
+let IDX, DOM = {}, MODS = {}, ALLQ = [], QS = {};
 async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 async function load() {
   IDX = await getJSON('content/index.json');
-  const bank = await getJSON('content/bank-en.json');
-  for (const d of IDX.domains) {
-    DOM[d.id] = d;
-    for (const m of d.modules) { m.domain = d.id; MODS[m.id] = m; }
-    BANK[d.id] = (bank[d.id] ? bank[d.id].q : []).map((q, i) => Object.assign(q, { id: `en-${d.id}-${i}`, domain: d.id, src: 'en', tema: bank[d.id].title }));
-  }
-  await Promise.all(Object.values(MODS).filter(m => m.status === 'ready' || m.status === 'legacy').map(async m => {
-    m.q = (await getJSON(`content/modules/${m.id}.json`)).map((q, i) => Object.assign(q, { id: `${m.id}-${i}`, domain: m.domain, mod: m.id, src: 'es' }));
+  for (const d of IDX.domains) { DOM[d.id] = d; for (const m of d.modules) { m.domain = d.id; MODS[m.id] = m; } }
+  await Promise.all(Object.values(MODS).filter(m => m.status === 'ready').map(async m => {
+    const [es, en] = await Promise.all([getJSON(`content/modules/${m.id}.json`), getJSON(`content/modules/${m.id}.en.json`).catch(() => [])]);
+    m.q = es.map((q, i) => Object.assign(q, { id: `${m.id}-${i}`, domain: m.domain, mod: m.id, src: 'es', en: en[i] || null }));
   }));
-  ALLQ = Object.values(MODS).flatMap(m => m.q || []).concat(Object.values(BANK).flat());
+  ALLQ = Object.values(MODS).flatMap(m => m.q || []);
   ALLQ.forEach(q => QS[q.id] = q);
 }
+// Versión de la pregunta en el idioma pedido (mismas opciones, mismo orden, misma respuesta)
+function loc(q, lang) {
+  if (lang !== 'en' || !q.en) return q;
+  const t = q.en;
+  return Object.assign({}, q, { q: t.q, e: t.e, o: t.o || q.o, p: t.p || q.p, a: q.t === 'fill' ? (t.a || q.a) : q.a, src: 'en' });
+}
+const langSwitch = (key, label) => `<div class="seg" role="group" aria-label="${label}"><span>${label}</span>${[['es', 'Español'], ['en', 'English']].map(([v, t]) => `<button class="${(S[key] || (key === 'examLang' ? 'en' : 'es')) === v ? 'on' : ''}" data-act="lang" data-k="${key}" data-v="${v}">${t}</button>`).join('')}</div>`;
 const domQs = id => ALLQ.filter(q => q.domain === id);
 function stats(qs) { let seen = 0, s = 0, r = 0; qs.forEach(q => { const x = S.q[q.id]; if (x) { seen++; s += x.s; r += x.r; } }); const acc = s ? r / s : 0; return { seen, n: qs.length, acc, ready: qs.length ? acc * seen / qs.length : 0 }; }
 function weakTopics() {
   const t = {};
-  ALLQ.filter(q => q.src === 'es').forEach(q => { const x = S.q[q.id]; if (!x) return; const k = q.tema; t[k] = t[k] || { tema: k, s: 0, r: 0, mod: q.mod, ref: q.ref }; t[k].s += x.s; t[k].r += x.r; });
+  ALLQ.forEach(q => { const x = S.q[q.id]; if (!x) return; const k = q.tema; t[k] = t[k] || { tema: k, s: 0, r: 0, mod: q.mod, ref: q.ref }; t[k].s += x.s; t[k].r += x.r; });
   return Object.values(t).filter(x => x.s >= 2 && x.r / x.s < .7).sort((a, b) => a.r / a.s - b.r / b.s);
 }
 
@@ -351,7 +358,7 @@ function controls(c, show) {
     return `<button class="opt ${show ? (right ? 'good' : sel ? 'wrong' : '') : sel ? 'sel' : ''}" data-act="${q.t === 'mc' ? 'pick' : 'toggle'}" data-i="${oi}" ${show ? 'disabled' : ''}><span class="k">${k + 1}</span><span>${inl(q.o[oi])}</span></button>`; }).join('')}</div>`;
   if (q.t === 'tf') return `<div class="opts tf">${[true, false].map((v, k) => { const sel = c.ans === v;
     return `<button class="opt ${show ? (v === q.a ? 'good' : sel ? 'wrong' : '') : sel ? 'sel' : ''}" data-act="pick" data-v="${v}" ${show ? 'disabled' : ''}><span class="k">${k + 1}</span><span>${v ? (en ? 'True' : 'Verdadero') : (en ? 'False' : 'Falso')}</span></button>`; }).join('')}</div>`;
-  if (q.t === 'fill') return `<input class="fill ${show ? (grade(c) ? 'good' : 'wrong') : ''}" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe tu respuesta" value="${esc(c.ans)}" ${show ? 'disabled' : ''}>`;
+  if (q.t === 'fill') return `<input class="fill ${show ? (grade(c) ? 'good' : 'wrong') : ''}" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${en ? 'Type your answer' : 'Escribe tu respuesta'}" value="${esc(c.ans)}" ${show ? 'disabled' : ''}>`;
   if (q.t === 'order') return `<div class="slot">${c.ans.map((oi, k) => `<button class="opt ${show ? (oi === k ? 'good' : 'wrong') : ''}" data-act="unplace" data-i="${oi}" ${show ? 'disabled' : ''}><span class="k">${k + 1}</span><span>${inl(q.o[oi])}</span></button>`).join('') || '<span class="note">Toca los pasos en orden. Toca uno colocado para quitarlo.</span>'}</div>
     <div class="opts">${c.perm.filter(oi => !c.ans.includes(oi)).map(oi => `<button class="opt" data-act="place" data-i="${oi}"><span>${inl(q.o[oi])}</span></button>`).join('')}</div>`;
   if (q.t === 'match') {
@@ -409,12 +416,12 @@ function route() {
   const t = dayTotals()[today()] || 0;
   app.innerHTML = `<div class="wrap">
     <h1 class="page">Tu ruta al GH-300</h1><p class="sub">Lee el módulo, haz el test y repasa lo que falles. Preparación estimada: <b>${pct(readiness)}</b> · Hoy ${t} XP</p>
-    ${IDX.domains.map(d => { const st = stats(domQs(d.id)), en = BANK[d.id].length;
+    ${langSwitch('qlang', 'Preguntas de los tests en')}
+    ${IDX.domains.map(d => { const st = stats(domQs(d.id));
       return `<section class="dom"><div class="dbar" style="background:${d.color}"><small>${esc(d.weight)} del examen · ${esc(d.en)}</small><h2>${esc(d.title)}</h2>
         <div class="meter"><i style="width:${st.ready * 100}%"></i></div></div>
         <div class="mods">${d.modules.map((m, k) => modCard(m, d, k)).join('')}
-        ${en ? `<div class="mod"><div class="dot" style="background:${d.color}">EN</div><div><h3>Banco en inglés (versión anterior)</h3><div class="meta">${en} preguntas · ${stats(BANK[d.id]).seen} vistas · sin fuentes enlazadas</div>
-          <button class="btn sm ghost" data-act="bank" data-d="${d.id}">Practicar 10</button></div></div>` : ''}</div></section>`; }).join('')}
+</div></section>`; }).join('')}
     <p class="note">${esc(IDX.outline)}. Contenido actualizado el ${esc(IDX.updated)}.</p></div>`;
 }
 function modCard(m, d, k) {
@@ -434,7 +441,7 @@ async function reader(id, anchor) {
   app.innerHTML = `<div class="wrap"><div class="btns" style="margin-bottom:10px"><button class="btn sm ghost" data-go="ruta">← Ruta</button><span class="chip" style="align-self:center;background:${d.color};color:#fff">${esc(d.weight)}</span></div>
     <nav class="toc">${toc.map(([i, t]) => `<a href="#" data-anchor="${i}">${inl(t)}</a>`).join('')}</nav>
     <article class="prose">${html}</article>
-    <div class="card" style="margin-top:28px"><h3>¿Listo?</h3><p>${m.q.length} preguntas variadas con corrección inmediata y evaluación final.</p>
+    <div class="card" style="margin-top:28px"><h3>¿Listo?</h3><p>${m.q.length} preguntas variadas con corrección inmediata y evaluación final.</p>${langSwitch('qlang', 'Idioma')}
     <button class="btn okb wide" data-act="test" data-m="${id}">Hacer el test</button></div></div>`;
   S.mods[id] = Object.assign(S.mods[id] || {}, { read: true }); save();
   const a = anchor || sessionStorageGet('anchor');
@@ -444,6 +451,7 @@ const sessionStorageGet = k => { try { return sessionStorage.getItem(k); } catch
 const sessionStorageSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
 
 function start(mode, qs, meta = {}) {
+  qs = qs.map(q => loc(q, meta.lang || S.qlang || 'es'));
   L = Object.assign({ mode, qs, i: 0, res: [], phase: 'answer' }, meta);
   L.cur = prep(qs[0]); go('test');
 }
@@ -451,10 +459,10 @@ function lesson() {
   const c = L.cur, q = c.q, d = DOM[q.domain], show = L.phase === 'feedback', n = L.qs.length, en = q.src === 'en';
   const foot = !show
     ? `<div class="foot"><div class="in"><button class="btn ghost" data-act="skip">${en ? 'Skip' : 'No lo sé'}</button><button class="btn okb" data-act="check" id="checkBtn" ${ready(c) ? '' : 'disabled'}>${en ? 'Check' : 'Comprobar'}</button></div></div>`
-    : `<div class="foot ${L.ok ? 'ok' : 'bad'}"><div class="in"><div class="fb"><h4>${L.ok ? (en ? 'Correct!' : '¡Correcto!') : (en ? 'Not quite' : 'No es correcto')}</h4>${L.ok ? '' : answerText(q)}<p>${inl(q.e)}</p>${q.url ? `<p><a class="srcl" href="${esc(q.url)}" target="_blank" rel="noopener">Fuente oficial ↗</a></p>` : ''}</div><button class="btn ${L.ok ? 'okb' : 'badb'}" data-act="cont">${L.i + 1 < n ? (en ? 'Continue' : 'Continuar') : 'Ver evaluación'}</button></div></div>`;
+    : `<div class="foot ${L.ok ? 'ok' : 'bad'}"><div class="in"><div class="fb"><h4>${L.ok ? (en ? 'Correct!' : '¡Correcto!') : (en ? 'Not quite' : 'No es correcto')}</h4>${L.ok ? '' : answerText(q)}<p>${inl(q.e)}</p>${q.url ? `<p><a class="srcl" href="${esc(q.url)}" target="_blank" rel="noopener">${en ? 'Official source' : 'Fuente oficial'} ↗</a></p>` : ''}</div><button class="btn ${L.ok ? 'okb' : 'badb'}" data-act="cont">${L.i + 1 < n ? (en ? 'Continue' : 'Continuar') : 'Ver evaluación'}</button></div></div>`;
   app.innerHTML = `<div class="lesson"><div class="lhead"><button class="x" data-act="quit" aria-label="Salir">✕</button>
     <div class="prog"><i style="width:${(L.i + (show ? 1 : 0)) / n * 100}%"></i></div><span class="count">${L.i + 1}/${n}</span></div>
-    <div class="kind" style="color:${d.color}">${(en ? KIND_EN : KIND)[q.t]} · ${esc(q.tema)}</div>
+    <div class="kind" style="color:${d.color}">${(en ? KIND_EN : KIND)[q.t]} · ${esc(en ? DOM[q.domain].en : q.tema)}</div>
     <h1 class="qtext">${inl(q.q)}</h1>${controls(c, show)}</div>${foot}`;
   const f = $('#fillIn'); if (f && !show) { f.focus(); f.addEventListener('input', () => { c.ans = f.value; $('#checkBtn').disabled = !ready(c); }); }
   window.scrollTo(0, 0);
@@ -486,26 +494,24 @@ function evaluation() {
   window.scrollTo(0, 0);
 }
 function pickReview(n, filter) {
-  let pool = ALLQ.filter(q => (S.en || q.src === 'es') && (!filter || filter(q)));
+  let pool = ALLQ.filter(q => !filter || filter(q));
   const due = shuffle(pool.filter(q => S.q[q.id] && S.q[q.id].d <= Date.now())).sort((a, b) => S.q[a.id].b - S.q[b.id].b);
   const rest = shuffle(pool.filter(q => !due.includes(q))).sort((a, b) => { const x = S.q[a.id], y = S.q[b.id]; return (x ? x.r / x.s : .55) - (y ? y.r / y.s : .55); });
   return due.concat(rest).slice(0, n);
 }
 function review() {
-  const due = ALLQ.filter(q => (S.en || q.src === 'es') && S.q[q.id] && S.q[q.id].d <= Date.now()).length, wk = weakTopics();
+  const due = ALLQ.filter(q => S.q[q.id] && S.q[q.id].d <= Date.now()).length, wk = weakTopics();
   app.innerHTML = `<div class="wrap"><h1 class="page">Repaso</h1><p class="sub">Repetición espaciada: lo que fallas vuelve pronto, lo que aciertas se espacia (1, 3, 7, 14 y 30 días).</p>
     <div class="card"><h3>${due} pregunta${due === 1 ? '' : 's'} pendiente${due === 1 ? '' : 's'}</h3><p>Si no hay pendientes, se mezclan tus preguntas más débiles y las que aún no has visto.</p>
-      <label class="chk"><input type="checkbox" id="enChk" ${S.en ? 'checked' : ''}> Incluir preguntas en inglés (estilo examen)</label>
+      ${langSwitch('qlang', 'Idioma')}
       <button class="btn wide" data-act="review">Repasar 10 preguntas</button></div>
     <div class="card"><h3>Temas débiles</h3>${wk.length ? wk.map(w => `<div class="row"><span>${esc(w.tema)}</span><span>${pct(w.r / w.s)}</span></div>
       <div class="btns" style="margin-bottom:8px"><button class="btn sm ghost" data-act="tema" data-t="${esc(w.tema)}">Practicar</button>${w.mod ? `<button class="btn sm ghost" data-act="goref" data-m="${w.mod}" data-ref="${w.ref || ''}">Releer</button>` : ''}</div>`).join('') : '<p>Aún no hay temas por debajo del 70% (con al menos 2 respuestas).</p>'}</div></div>`;
-  $('#enChk').onchange = e => { S.en = e.target.checked; save(); review(); };
 }
 function simIntro() {
-  setTimeout(() => { const c = $('#exEn'); if (c) c.onchange = e => { S.examEn = e.target.checked; save(); }; });
   const last = S.exams.slice(-5).reverse();
-  app.innerHTML = `<div class="wrap"><h1 class="page">Simulacro de examen</h1><p class="sub">50 preguntas de los módulos, repartidas según el peso de cada dominio, 100 minutos y nota sobre 1000 (se aprueba con 700). No hay corrección hasta el final.</p>
-    <div class="card"><label class="chk"><input type="checkbox" id="exEn" ${S.examEn ? 'checked' : ''}> Mezclar también el banco en inglés (versión anterior)</label><button class="btn okb wide" data-act="exam">Empezar simulacro</button>
+  app.innerHTML = `<div class="wrap"><h1 class="page">Simulacro de examen</h1><p class="sub">50 preguntas de los módulos, repartidas según el peso de cada dominio, 100 minutos y nota sobre 1000 (se aprueba con 700). No hay corrección hasta el final. Por defecto en inglés, como el examen real.</p>
+    <div class="card">${langSwitch('examLang', 'Idioma del simulacro')}<button class="btn okb wide" data-act="exam">Empezar simulacro</button>
     ${last.length ? `<p style="margin-top:14px">Últimos: ${last.map(x => `<span class="chip ${x.score >= 700 ? 'ok' : 'bad'}">${x.score} · ${esc(x.date)}</span>`).join(' ')}</p>` : ''}</div>
     <p class="note">La nota es un porcentaje escalado a 1000. El examen real (en inglés) usa su propio escalado.</p></div>`;
 }
@@ -539,8 +545,8 @@ function syncCard() {
 // ---------- simulacro ----------
 function startExam() {
   const wt = IDX.domains.reduce((a, d) => a + d.w, 0);
-  const pool = d => ALLQ.filter(q => q.domain === d && (q.src === 'es' || S.examEn));
-  const qs = IDX.domains.flatMap(d => shuffle(pool(d.id)).slice(0, Math.round(50 * d.w / wt)));
+  const lang = S.examLang || 'en';
+  const qs = IDX.domains.flatMap(d => shuffle(domQs(d.id)).slice(0, Math.round(50 * d.w / wt))).map(q => loc(q, lang));
   E = { cs: shuffle(qs).map(prep), idx: 0, end: Date.now() + 100 * 60e3, confirm: false };
   go('examen');
 }
@@ -552,7 +558,7 @@ function exam() {
   app.innerHTML = `<div class="lesson"><div class="lhead"><button class="x" data-act="quitexam" aria-label="Salir">✕</button>
     <div class="prog"><i style="width:${(n - un) / n * 100}%;background:var(--brand)"></i></div><span class="timer" id="timer">${clock(E.end - Date.now())}</span></div>
     <div class="palette">${E.cs.map((x, i) => `<button class="${ready(x) ? 'ans' : ''} ${i === E.idx ? 'now' : ''}" data-act="jump" data-i="${i}">${i + 1}</button>`).join('')}</div>
-    <div class="kind" style="color:${d.color}">Pregunta ${E.idx + 1} de ${n} · ${(q.src === 'en' ? KIND_EN : KIND)[q.t]}</div>
+    <div class="kind" style="color:${d.color}">${q.src === 'en' ? `Question ${E.idx + 1} of ${n}` : `Pregunta ${E.idx + 1} de ${n}`} · ${(q.src === 'en' ? KIND_EN : KIND)[q.t]}</div>
     <h1 class="qtext">${inl(q.q)}</h1>${controls(c, false)}</div>
     <div class="foot"><div class="in"><button class="btn ghost" data-act="prev" ${E.idx ? '' : 'disabled'}>Anterior</button>
     <button class="btn ${E.confirm ? 'badb' : 'ghost'}" data-act="submit">${E.confirm ? `Confirmar${un ? ` (${un} sin responder)` : ''}` : 'Entregar'}</button>
@@ -576,8 +582,8 @@ function submitExam() {
 // ---------- eventos ----------
 const ACT = {
   test: d => { const m = MODS[d.m]; start('test', shuffle(m.q), { mod: m.id, title: m.title }); },
-  bank: d => start('bank', shuffle(BANK[d.d]).slice(0, 10), { title: 'Práctica en inglés · ' + DOM[d.d].title }),
   review: () => start('review', pickReview(10), { title: 'Repaso' }),
+  lang: d => { S[d.k] = d.v; save(); document.querySelectorAll(`.seg [data-k="${d.k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); },
   tema: d => start('review', shuffle(ALLQ.filter(q => q.tema === d.t)).slice(0, 10), { title: 'Tema: ' + d.t }),
   retryfails: () => start('retry', shuffle(R.res.filter(r => !r.ok).map(r => r.q)), { title: 'Repetición de fallos' }),
   goref: d => { sessionStorageSet('anchor', d.ref || ''); go('leer/' + d.m); },
