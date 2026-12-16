@@ -43,19 +43,19 @@
         {
           "id": "mcp",
           "title": "MCP Server",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/mcp-server/"
         },
         {
           "id": "spaces",
           "title": "Copilot Spaces",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/"
         },
         {
           "id": "code-review-prs",
           "title": "Code review y pull requests con Copilot",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/"
         },
         {
