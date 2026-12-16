@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "outline": "Temario oficial GH-300, skills measured as of August 7, 2026",
   "domains": [
     {
@@ -11,14 +11,68 @@
       "color": "#0e8f86",
       "modules": [
         {
+          "id": "agent-mode",
+          "title": "Agent mode: desarrollo autónomo en el IDE",
+          "status": "ready",
+          "learn": "https://learn.microsoft.com/training/modules/github-copilot-agent-mode/"
+        },
+        {
+          "id": "cloud-agent",
+          "title": "Copilot en la nube (cloud agent)",
+          "status": "ready",
+          "learn": "https://learn.microsoft.com/training/modules/github-copilot-code-agent/"
+        },
+        {
+          "id": "intro-copilot",
+          "title": "Introducción a GitHub Copilot",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/"
+        },
+        {
+          "id": "across-environments",
+          "title": "Copilot en el IDE, Chat, GitHub.com, CLI y la Copilot App",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/github-copilot-across-environments/"
+        },
+        {
+          "id": "advanced-features",
+          "title": "Funciones avanzadas de Copilot",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/advanced-github-copilot/"
+        },
+        {
+          "id": "mcp",
+          "title": "MCP Server",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/mcp-server/"
+        },
+        {
+          "id": "spaces",
+          "title": "Copilot Spaces",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/"
+        },
+        {
+          "id": "code-review-prs",
+          "title": "Code review y pull requests con Copilot",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/"
+        },
+        {
+          "id": "management",
+          "title": "Gestión y personalización en la organización",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/"
+        },
+        {
           "id": "m1a",
-          "title": "Copilot en el IDE y Copilot Chat",
-          "status": "ready"
+          "title": "IDE y Copilot Chat (versión anterior)",
+          "status": "legacy"
         },
         {
           "id": "m1b",
-          "title": "Copilot CLI, agentes, GitHub.com y administración",
-          "status": "ready"
+          "title": "CLI, agentes, GitHub.com y administración (versión anterior)",
+          "status": "legacy"
         }
       ]
     },
@@ -31,9 +85,15 @@
       "color": "#4b4fd8",
       "modules": [
         {
+          "id": "responsible-ai",
+          "title": "IA responsable con GitHub Copilot",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/"
+        },
+        {
           "id": "m2",
-          "title": "IA responsable, riesgos y validación",
-          "status": "ready"
+          "title": "Uso responsable (versión anterior)",
+          "status": "legacy"
         }
       ]
     },
@@ -46,9 +106,10 @@
       "color": "#e8553f",
       "modules": [
         {
-          "id": "m3",
-          "title": "Ciclo de vida de una sugerencia y uso de datos",
-          "status": "soon"
+          "id": "data-architecture",
+          "title": "Cómo gestiona Copilot los datos y genera sugerencias",
+          "status": "soon",
+          "learn": "https://resources.github.com/learn/pathways/copilot/essentials/how-github-copilot-handles-data"
         }
       ]
     },
@@ -61,9 +122,10 @@
       "color": "#b4468f",
       "modules": [
         {
-          "id": "m4",
-          "title": "Prompts, técnicas y contexto",
-          "status": "soon"
+          "id": "prompt-engineering",
+          "title": "Introducción al prompt engineering con Copilot",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/"
         }
       ]
     },
@@ -76,9 +138,28 @@
       "color": "#2f7ad6",
       "modules": [
         {
-          "id": "m5",
-          "title": "Tests, refactorización y modernización",
-          "status": "soon"
+          "id": "dev-use-cases",
+          "title": "Casos de uso de IA para desarrolladores",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/"
+        },
+        {
+          "id": "unit-tests",
+          "title": "Tests unitarios con Copilot",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/"
+        },
+        {
+          "id": "copilot-js",
+          "title": "Copilot con JavaScript",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/introduction-copilot-javascript/"
+        },
+        {
+          "id": "copilot-python",
+          "title": "Copilot con Python",
+          "status": "soon",
+          "learn": "https://learn.microsoft.com/training/modules/introduction-copilot-python/"
         }
       ]
     },
@@ -91,9 +172,10 @@
       "color": "#c27c0e",
       "modules": [
         {
-          "id": "m6",
+          "id": "privacy-safeguards",
           "title": "Content exclusions, código público y troubleshooting",
-          "status": "soon"
+          "status": "soon",
+          "learn": "https://docs.github.com/en/copilot/concepts/context/content-exclusion"
         }
       ]
     }

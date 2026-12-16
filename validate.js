@@ -8,7 +8,7 @@ const chk = (id, q) => {
     order: () => q.o.length > 2, match: () => q.p.length >= 2 && q.p.every(p => p.length === 2), fill: () => Array.isArray(q.a) && q.a.length }[q.t];
   if (!ok || !ok()) errs.push(id + ': tipo o respuesta no válidos');
 };
-for (const d of idx.domains) for (const m of d.modules) if (m.status === 'ready') {
+for (const d of idx.domains) for (const m of d.modules) if (m.status === 'ready' || m.status === 'legacy') {
   const mdf = path.join(C, 'modules', m.id + '.md'), js = path.join(C, 'modules', m.id + '.json');
   const heads = new Set((fs.readFileSync(mdf, 'utf8').match(/^#{1,4}\s+.*$/gm) || []).map(h => slug(h.replace(/^#+\s+/, ''))));
   JSON.parse(fs.readFileSync(js)).forEach((q, i) => { chk(`${m.id}-${i}`, q); if (!q.tema) errs.push(`${m.id}-${i}: falta tema`); if (q.ref && !heads.has(q.ref)) errs.push(`${m.id}-${i}: ref "${q.ref}" no existe en la lectura`); });

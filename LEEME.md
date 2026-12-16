@@ -41,11 +41,13 @@ validate.js             comprueba el contenido: node validate.js
 2. En `content/index.json`, pon el módulo con `"status": "ready"`.
 3. Ejecuta `node validate.js`, haz commit y push. La app carga el contenido nuevo la próxima vez que se abra con conexión.
 
-Formato de pregunta (`tema` agrupa la evaluación; `ref` es el título de la sección de la lectura, en minúsculas, sin acentos y con guiones):
+Formato de pregunta (`tema` agrupa la evaluación; `ref` es el título de la sección de la lectura, en minúsculas, sin acentos y con guiones; `url` es la fuente oficial que respalda la respuesta):
 
 ```json
-{"t":"mc","tema":"Modos del Chat","ref":"modos-del-chat","q":"Pregunta…","o":["A","B","C"],"a":1,"e":"Explicación"}
+{"t":"mc","tema":"Seguridad","ref":"seguridad-salvaguardas-integradas","url":"https://learn.microsoft.com/…","q":"Pregunta…","o":["A","B","C"],"a":1,"e":"Explicación"}
 ```
+
+Estados de un módulo en `index.json`: `ready` (basado en Learn y Docs), `legacy` (versión anterior, visible hasta que se sustituya) y `soon` (en preparación, con enlace al módulo oficial).
 
 | `t` | Respuesta (`a`) |
 |---|---|
@@ -58,6 +60,13 @@ Formato de pregunta (`tema` agrupa la evaluación; `ref` es el título de la sec
 
 Si cambias `index.html` o `sw.js`, sube `VERSION` en `sw.js` para que los móviles descarguen la versión nueva.
 
-## Progreso
+## Progreso y sincronización
 
-El progreso se guarda en el navegador de cada dispositivo. Para pasarlo a otro, ve a **Progreso → Copiar código** y pégalo en **Importar** en el otro dispositivo.
+El progreso se guarda en cada dispositivo y, si lo activas, se sincroniza entre el navegador y el teléfono mediante un **Gist secreto** de tu cuenta de GitHub (`gh300-progress.json`).
+
+1. Crea un token *fine-grained* en https://github.com/settings/personal-access-tokens/new con **Account permissions → Gists: Read and write** y ningún otro permiso.
+2. En la app, ve a **Progreso → Sincronizar navegador y teléfono**, pega el token y pulsa **Conectar**. Repite en cada dispositivo.
+
+La app sincroniza al abrirse, unos segundos después de cada respuesta y al pasar a segundo plano. Si dos dispositivos estudian a la vez, el progreso se combina: XP por dispositivo, la mejor nota de cada test y el historial de los dos. "Borrar progreso" solo borra el dispositivo actual; para empezar de cero en todos, desconecta la sincronización y borra el Gist.
+
+Sin token también puedes copiar el progreso a mano: **Progreso → Copiar código** e **Importar** en el otro dispositivo.
