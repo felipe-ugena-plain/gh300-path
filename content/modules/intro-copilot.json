@@ -1,14 +1,180 @@
 [
-  {"t":"mc","tema":"Planes","ref":"planes","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer","q":"Una empresa necesita policies centralizadas, filtro de código público e indemnización de propiedad intelectual, pero no necesita personalizar Copilot con su código interno. ¿Qué plan es el mínimo que lo cubre?","o":["Copilot Pro+","Copilot Max","Copilot Business","Copilot Enterprise"],"a":2,"e":"Business incluye gestión centralizada, code referencing y filtro de código público, e indemnización de IP. Enterprise añade la personalización con el código interno."},
-  {"t":"mc","tema":"Planes","ref":"planes","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer","q":"¿Qué capacidad distingue a Copilot Enterprise de Business según Learn?","o":["Indemnización de IP","Sugerencias personalizadas a partir del código interno y privado, e integración con GitHub Enterprise Cloud","Filtro de código público","Policies de organización"],"a":1,"e":"Enterprise suma personalización de toda la organización, búsqueda y documentación con IA, y etiquetas y resúmenes de PR."},
-  {"t":"mc","tema":"Troubleshooting","ref":"troubleshooting","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot","q":"En la oficina, Copilot no conecta y sospechas del proxy corporativo. ¿Qué comando de VS Code recomienda Learn?","o":["Developer: Reload Window","GitHub Copilot: Collect Diagnostics","Git: Fetch","Copilot: Generate Unit Tests"],"a":1,"e":"Collect Diagnostics es la herramienta para problemas de red, firewall o proxy."},
-  {"t":"mc","tema":"Troubleshooting","ref":"troubleshooting","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot","q":"Abres los logs de la extensión con Developer: Open Log File y están vacíos. ¿Qué es lo siguiente según Learn?","o":["Reinstalar el sistema operativo","Help → Toggle Developer Tools para ver los logs de Electron","Borrar la caché de npm","Cambiar de plan"],"a":1,"e":"Learn propone las Developer Tools cuando los logs de la extensión están vacíos."},
-  {"t":"mc","tema":"Configuración","ref":"instalar-y-configurar","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot","q":"Quieres dejar de recibir sugerencias en archivos Markdown sin perderlas en Python. ¿Qué haces en VS Code?","o":["Disable completions (global)","Disable completions for Markdown desde el icono de estado","Una content exclusion para *.md","Cerrar sesión"],"a":1,"e":"La desactivación por lenguaje es una preferencia personal. Las content exclusions son una medida de seguridad de la organización."},
-  {"t":"mc","tema":"Interacción","ref":"formas-de-interactuar","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/3-interacting-with-copilot","q":"Quieres ver otras alternativas a la sugerencia inline actual en Windows. ¿Qué haces?","o":["Pulsar Alt+] o usar el icono de la bombilla","Pulsar Ctrl+Z","Pulsar Tab dos veces","Abrir la paleta y elegir Explain This"],"a":0,"e":"En Mac es Option+]."},
-  {"t":"multi","tema":"Interacción","ref":"formas-de-interactuar","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/3-interacting-with-copilot","q":"¿Qué formas de pedir a Copilot una explicación o unos tests describe Learn? (Elige tres)","o":["Seleccionar código → clic derecho → Copilot: Explain This","Paleta de comandos → Copilot: Generate Unit Tests","/tests en inline chat","Escribir el código en un issue"],"a":[0,1,2],"e":"También puedes pedirlo en Copilot Chat."},
-  {"t":"mc","tema":"Interacción","ref":"formas-de-interactuar","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/3-interacting-with-copilot","q":"Escribes `# Function to reverse a string` y pulsas Enter. ¿Qué técnica estás usando?","o":["Inline chat","Comentario a código: Copilot sugiere la implementación a partir del comentario","Slash command","Code review"],"a":1,"e":"Learn muestra que sugiere return s[::-1]."},
-  {"t":"mc","tema":"Superficies","ref":"que-es-copilot-y-donde-esta","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer","q":"¿Cómo se usa Copilot desde Slack o Microsoft Teams según Learn?","o":["No es posible","Mencionando @GitHub en la conversación","Instalando la CLI","Con un prompt file"],"a":1,"e":"Copilot está en IDEs, GitHub.com, la terminal, la app de escritorio, GitHub Mobile y Slack/Teams."},
-  {"t":"mc","tema":"Configuración","ref":"instalar-y-configurar","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot","q":"¿Dónde encuentras los ajustes de Copilot de tu cuenta en GitHub.com?","o":["Repository → Settings → Copilot","Foto de perfil → Settings → Code, planning, and automation → Copilot","Insights → Copilot","Marketplace → Copilot"],"a":1,"e":"Ahí gestionas tus ajustes personales de Copilot."},
-  {"t":"tf","tema":"Modelos","ref":"que-es-copilot-y-donde-esta","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer","q":"Los modelos que puedes elegir en Copilot dependen de tu plan, de la superficie que uses y de las policies de tu organización.","a":true,"e":"Copilot admite modelos de OpenAI, Anthropic, Google y otros."},
-  {"t":"mc","tema":"Configuración","ref":"instalar-y-configurar","url":"https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot","q":"Un compañero quiere usar Copilot Chat solo en GitHub.com. ¿Qué tiene que instalar?","o":["La extensión de VS Code","Nada: GitHub.com no necesita extensión","La CLI","Docker"],"a":1,"e":"Las extensiones son para IDEs como VS Code, Visual Studio, JetBrains o Neovim."}
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "planes",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer",
+  "q": "Una empresa necesita policies centralizadas, filtro de código público e indemnización de propiedad intelectual, pero no necesita personalizar Copilot con su código interno. ¿Qué plan es el mínimo que lo cubre?",
+  "o": [
+   "Copilot Pro+",
+   "Copilot Max",
+   "Copilot Business",
+   "Copilot Enterprise"
+  ],
+  "a": 2,
+  "e": "Business incluye gestión centralizada, code referencing y filtro de código público, e indemnización de IP. Enterprise añade la personalización con el código interno."
+ },
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "planes",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer",
+  "q": "¿Qué capacidad distingue a Copilot Enterprise de Business según Learn?",
+  "o": [
+   "Indemnización de IP",
+   "Sugerencias personalizadas a partir del código interno y privado, e integración con GitHub Enterprise Cloud",
+   "Filtro de código público",
+   "Policies de organización"
+  ],
+  "a": 1,
+  "e": "Enterprise suma personalización de toda la organización, búsqueda y documentación con IA, y etiquetas y resúmenes de PR."
+ },
+ {
+  "t": "mc",
+  "tema": "Troubleshooting",
+  "ref": "troubleshooting",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot",
+  "q": "En la oficina, Copilot no conecta y sospechas del proxy corporativo. ¿Qué comando de VS Code recomienda Learn?",
+  "o": [
+   "Developer: Reload Window",
+   "GitHub Copilot: Collect Diagnostics",
+   "Git: Fetch",
+   "Copilot: Generate Unit Tests"
+  ],
+  "a": 1,
+  "e": "Collect Diagnostics es la herramienta para problemas de red, firewall o proxy."
+ },
+ {
+  "t": "mc",
+  "tema": "Troubleshooting",
+  "ref": "troubleshooting",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot",
+  "q": "Abres los logs de la extensión con Developer: Open Log File y están vacíos. ¿Qué es lo siguiente según Learn?",
+  "o": [
+   "Reinstalar el sistema operativo",
+   "Help → Toggle Developer Tools para ver los logs de Electron",
+   "Borrar la caché de npm",
+   "Cambiar de plan"
+  ],
+  "a": 1,
+  "e": "Learn propone las Developer Tools cuando los logs de la extensión están vacíos."
+ },
+ {
+  "t": "mc",
+  "tema": "Configuración",
+  "ref": "instalar-y-configurar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot",
+  "q": "Quieres dejar de recibir sugerencias en archivos Markdown sin perderlas en Python. ¿Qué haces en VS Code?",
+  "o": [
+   "Disable completions (global)",
+   "Disable completions for Markdown desde el icono de estado",
+   "Una content exclusion para `*.md`",
+   "Cerrar sesión"
+  ],
+  "a": 1,
+  "e": "La desactivación por lenguaje es una preferencia personal. Las content exclusions son una medida de seguridad de la organización."
+ },
+ {
+  "t": "mc",
+  "tema": "Interacción",
+  "ref": "formas-de-interactuar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/3-interacting-with-copilot",
+  "q": "Quieres ver otras alternativas a la sugerencia inline actual en Windows. ¿Qué haces?",
+  "o": [
+   "Pulsar Alt+] o usar el icono de la bombilla",
+   "Pulsar Ctrl+Z",
+   "Pulsar Tab dos veces",
+   "Abrir la paleta y elegir Explain This"
+  ],
+  "a": 0,
+  "e": "En Mac es Option+]."
+ },
+ {
+  "t": "multi",
+  "tema": "Interacción",
+  "ref": "formas-de-interactuar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/3-interacting-with-copilot",
+  "q": "¿Qué formas de pedir a Copilot una explicación o unos tests describe Learn? (Elige tres)",
+  "o": [
+   "Seleccionar código → clic derecho → Copilot: Explain This",
+   "Paleta de comandos → Copilot: Generate Unit Tests",
+   "/tests en inline chat",
+   "Escribir el código en un issue"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "También puedes pedirlo en Copilot Chat."
+ },
+ {
+  "t": "mc",
+  "tema": "Interacción",
+  "ref": "formas-de-interactuar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/3-interacting-with-copilot",
+  "q": "Escribes `# Function to reverse a string` y pulsas Enter. ¿Qué técnica estás usando?",
+  "o": [
+   "Inline chat",
+   "Comentario a código: Copilot sugiere la implementación a partir del comentario",
+   "Slash command",
+   "Code review"
+  ],
+  "a": 1,
+  "e": "Learn muestra que sugiere return s[::-1]."
+ },
+ {
+  "t": "mc",
+  "tema": "Superficies",
+  "ref": "que-es-copilot-y-donde-esta",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer",
+  "q": "¿Cómo se usa Copilot desde Slack o Microsoft Teams según Learn?",
+  "o": [
+   "No es posible",
+   "Mencionando @GitHub en la conversación",
+   "Instalando la CLI",
+   "Con un prompt file"
+  ],
+  "a": 1,
+  "e": "Copilot está en IDEs, GitHub.com, la terminal, la app de escritorio, GitHub Mobile y Slack/Teams."
+ },
+ {
+  "t": "mc",
+  "tema": "Configuración",
+  "ref": "instalar-y-configurar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot",
+  "q": "¿Dónde encuentras los ajustes de Copilot de tu cuenta en GitHub.com?",
+  "o": [
+   "Repository → Settings → Copilot",
+   "Foto de perfil → Settings → Code, planning, and automation → Copilot",
+   "Insights → Copilot",
+   "Marketplace → Copilot"
+  ],
+  "a": 1,
+  "e": "Ahí gestionas tus ajustes personales de Copilot."
+ },
+ {
+  "t": "tf",
+  "tema": "Modelos",
+  "ref": "que-es-copilot-y-donde-esta",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/2-github-copilot-your-ai-pair-programmer",
+  "q": "Los modelos que puedes elegir en Copilot dependen de tu plan, de la superficie que uses y de las policies de tu organización.",
+  "a": true,
+  "e": "Copilot admite modelos de OpenAI, Anthropic, Google y otros."
+ },
+ {
+  "t": "mc",
+  "tema": "Configuración",
+  "ref": "instalar-y-configurar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/4-setup-configure-troubleshoot",
+  "q": "Un compañero quiere usar Copilot Chat solo en GitHub.com. ¿Qué tiene que instalar?",
+  "o": [
+   "La extensión de VS Code",
+   "Nada: GitHub.com no necesita extensión",
+   "La CLI",
+   "Docker"
+  ],
+  "a": 1,
+  "e": "Las extensiones son para IDEs como VS Code, Visual Studio, JetBrains o Neovim."
+ }
 ]

@@ -1,0 +1,238 @@
+[
+ {
+  "t": "mc",
+  "tema": "Sintaxis",
+  "ref": "sintaxis",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "En las exclusiones de un repositorio pones `- \"secrets.json\"`. ¿Qué archivos se excluyen?",
+  "o": [
+   "Solo /secrets.json en la raíz",
+   "Todos los archivos llamados secrets.json en cualquier carpeta del repo",
+   "Ninguno: falta el asterisco",
+   "Todo el repo"
+  ],
+  "a": 1,
+  "e": "Sin barra inicial es el nombre en cualquier lugar; con \"/secrets.json\" sería solo en la raíz."
+ },
+ {
+  "t": "mc",
+  "tema": "Sintaxis",
+  "ref": "sintaxis",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "Como propietario de la organización quieres excluir todos los .env de cualquier repositorio que usen tus usuarios. ¿Qué escribes?",
+  "o": [
+   "`- \"**/.env\"`",
+   "`\"*\":\n  - \"**/.env\"`",
+   "env: true",
+   "exclude: \".env\""
+  ],
+  "a": 1,
+  "e": "En organización y enterprise, las reglas van bajo una clave de repositorio; `\"*\"` significa cualquier repo."
+ },
+ {
+  "t": "multi",
+  "tema": "Sintaxis",
+  "ref": "sintaxis",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "¿Qué es cierto sobre las reglas de exclusión de una organización? (Elige tres)",
+  "o": [
+   "Las referencias a repos pueden usar https://, git://, ssh:// o user@host:path",
+   "Coinciden con independencia de cómo se clonó el repo",
+   "Los patrones no distinguen mayúsculas y minúsculas (fnmatch)",
+   "Solo admiten repositorios alojados en GitHub.com"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "También funcionan con Azure DevOps y otros hosts Git."
+ },
+ {
+  "t": "mc",
+  "tema": "Alcance",
+  "ref": "content-exclusions-quien-donde-y-que-efecto-tienen",
+  "url": "https://docs.github.com/en/copilot/concepts/context/content-exclusion",
+  "q": "Un administrador del repositorio `pagos` excluye `/keys/**`. ¿A quién afecta?",
+  "o": [
+   "Solo a los miembros de su equipo",
+   "A cualquier usuario de Copilot de la enterprise que trabaje en ese repo",
+   "A todos los usuarios de GitHub",
+   "Solo al propio administrador"
+  ],
+  "a": 1,
+  "e": "Las exclusiones de organización, en cambio, afectan a los usuarios con seat asignado por esa organización."
+ },
+ {
+  "t": "mc",
+  "tema": "Alcance",
+  "ref": "content-exclusions-quien-donde-y-que-efecto-tienen",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "Necesitas una regla que se aplique a todos los usuarios de Copilot de tu empresa, sea cual sea la organización que les dio el seat. ¿Dónde la configuras?",
+  "o": [
+   "En cada repositorio",
+   "En la enterprise: AI controls → Copilot → Content exclusion",
+   "En la configuración personal",
+   "En .github/copilot-instructions.md"
+  ],
+  "a": 1,
+  "e": "Las reglas de enterprise aplican a todos los usuarios de Copilot de la enterprise."
+ },
+ {
+  "t": "multi",
+  "tema": "Limitaciones",
+  "ref": "limitaciones-de-las-content-exclusions",
+  "url": "https://docs.github.com/en/copilot/concepts/context/content-exclusion",
+  "q": "¿En qué casos NO debes confiar en que una content exclusion proteja el contenido? (Elige tres)",
+  "o": [
+   "Archivos accesibles a través de enlaces simbólicos",
+   "Repos en sistemas de archivos remotos",
+   "Información semántica que el IDE aporta indirectamente (tipos, hover)",
+   "Sugerencias inline dentro del propio archivo excluido en VS Code"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "La exclusión sí bloquea las sugerencias inline en el archivo excluido."
+ },
+ {
+  "t": "tf",
+  "tema": "Limitaciones",
+  "ref": "limitaciones-de-las-content-exclusions",
+  "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues",
+  "q": "Las content exclusions son una frontera de seguridad del sistema de archivos que impide que cualquier proceso lea los archivos excluidos.",
+  "a": false,
+  "e": "Docs indica que no son una frontera de seguridad y no sustituyen los permisos del sistema operativo."
+ },
+ {
+  "t": "mc",
+  "tema": "Limitaciones",
+  "ref": "limitaciones-de-las-content-exclusions",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "¿Cómo actúan las content exclusions con los agentes del IDE, Copilot CLI y la Copilot app según Docs?",
+  "o": [
+   "No hacen nada",
+   "Bloquean el acceso a través de las tools de Copilot y revisan las rutas de los comandos, pero pueden no detectar accesos indirectos",
+   "Bloquean cualquier acceso, directo o indirecto",
+   "Solo funcionan en modo Ask"
+  ],
+  "a": 1,
+  "e": "Tampoco sustituyen los permisos del sistema operativo."
+ },
+ {
+  "t": "mc",
+  "tema": "Comprobar",
+  "ref": "comprobar-y-propagar-cambios",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "Acabas de añadir una exclusión y quieres que VS Code la aplique ya, sin esperar. ¿Qué haces?",
+  "o": [
+   "Reinstalar la extensión",
+   "Paleta → Developer: Reload Window",
+   "Borrar la caché de Git",
+   "Nada: se aplica al instante"
+  ],
+  "a": 1,
+  "e": "Sin recargar, puede tardar hasta 30 minutos. En JetBrains y Visual Studio hay que cerrar y reabrir."
+ },
+ {
+  "t": "mc",
+  "tema": "Comprobar",
+  "ref": "comprobar-y-propagar-cambios",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "¿Cómo compruebas que Copilot Chat no usa un archivo excluido, según Docs?",
+  "o": [
+   "Leyendo el audit log",
+   "Abriendo solo ese archivo, adjuntándolo y pidiendo \"explain this file\": no debe usarse ni aparecer como referencia",
+   "Buscando en el código público",
+   "Pidiéndolo en la CLI"
+  ],
+  "a": 1,
+  "e": "Para las completions: edita un archivo no excluido y otro excluido y compara."
+ },
+ {
+  "t": "mc",
+  "tema": "Code referencing",
+  "ref": "codigo-publico-code-referencing-e-indemnizacion",
+  "url": "https://docs.github.com/en/copilot/concepts/completions/code-referencing",
+  "q": "¿Cuándo se ejecuta la comprobación de code referencing en una sugerencia inline?",
+  "o": [
+   "Mientras escribes cada carácter",
+   "Cuando aceptas la sugerencia y la dejas sin cambios; compara la sugerencia más unos 150 caracteres de contexto con el índice público",
+   "Solo al hacer push",
+   "Una vez al día"
+  ],
+  "a": 1,
+  "e": "Registra las URLs y licencias coincidentes. Las coincidencias aparecen en menos del 1% de las sugerencias."
+ },
+ {
+  "t": "mc",
+  "tema": "Code referencing",
+  "ref": "codigo-publico-code-referencing-e-indemnizacion",
+  "url": "https://docs.github.com/en/copilot/concepts/completions/code-referencing",
+  "q": "Una sugerencia coincide con código de un repo privado de otra empresa. ¿La detecta code referencing?",
+  "o": [
+   "Sí, siempre",
+   "No: el índice solo incluye repos públicos de GitHub.com y se actualiza periódicamente",
+   "Solo con Enterprise",
+   "Solo en el cloud agent"
+  ],
+  "a": 1,
+  "e": "No incluye repos privados ni código alojado en otras plataformas."
+ },
+ {
+  "t": "mc",
+  "tema": "Troubleshooting",
+  "ref": "troubleshooting",
+  "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues",
+  "q": "Un usuario ve \"GitHub Copilot could not connect to server. Extension activation failed\". ¿Qué indica Docs?",
+  "o": [
+   "Que el repo está excluido",
+   "Que no tiene plan de Copilot o que falló la petición del token a api.github.com; debe cerrar sesión y volver a entrar",
+   "Que el modelo está caído",
+   "Que debe desactivar el firewall"
+  ],
+  "a": 1,
+  "e": "Si persiste, pide ayuda en el foro con los logs del IDE."
+ },
+ {
+  "t": "mc",
+  "tema": "Troubleshooting",
+  "ref": "troubleshooting",
+  "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues",
+  "q": "Un agente devuelve respuestas sin sentido y un compañero teme que la cuenta esté comprometida. ¿Qué dice Docs?",
+  "o": [
+   "Hay que rotar todas las credenciales",
+   "Es la naturaleza probabilística del modelo, no una brecha: detén el agente, revisa sus llamadas a tools, deshaz los cambios inesperados, reenvía o cambia de modelo",
+   "Hay que reinstalar el sistema operativo",
+   "Hay que desactivar Copilot en la organización"
+  ],
+  "a": 1,
+  "e": "Si se repite, contacta con Soporte aportando el modelo, el ID de la petición y la hora."
+ },
+ {
+  "t": "mc",
+  "tema": "Troubleshooting",
+  "ref": "troubleshooting",
+  "url": "https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues",
+  "q": "Tras una actualización de Copilot Chat, el chat falla en una versión antigua de VS Code, pero las sugerencias inline funcionan. ¿Qué haces?",
+  "o": [
+   "Desinstalar Copilot",
+   "Actualizar VS Code a la última versión, porque Chat va ligado a las versiones del editor",
+   "Cambiar de plan",
+   "Configurar una content exclusion"
+  ],
+  "a": 1,
+  "e": "Las versiones antiguas siguen recibiendo las sugerencias inline más recientes."
+ },
+ {
+  "t": "tf",
+  "tema": "Efectos",
+  "ref": "content-exclusions-quien-donde-y-que-efecto-tienen",
+  "url": "https://docs.github.com/en/copilot/concepts/context/content-exclusion",
+  "q": "Copilot code review en GitHub.com se salta los archivos excluidos.",
+  "a": true,
+  "e": "Los archivos excluidos no se revisan."
+ }
+]

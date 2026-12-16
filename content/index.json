@@ -63,16 +63,6 @@
           "title": "Gestión y personalización en la organización",
           "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/github-copilot-management-and-customizations/"
-        },
-        {
-          "id": "m1a",
-          "title": "IDE y Copilot Chat (versión anterior)",
-          "status": "legacy"
-        },
-        {
-          "id": "m1b",
-          "title": "CLI, agentes, GitHub.com y administración (versión anterior)",
-          "status": "legacy"
         }
       ]
     },
@@ -89,11 +79,6 @@
           "title": "IA responsable con GitHub Copilot",
           "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/"
-        },
-        {
-          "id": "m2",
-          "title": "Uso responsable (versión anterior)",
-          "status": "legacy"
         }
       ]
     },
@@ -108,7 +93,7 @@
         {
           "id": "data-architecture",
           "title": "Cómo gestiona Copilot los datos y genera sugerencias",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://resources.github.com/learn/pathways/copilot/essentials/how-github-copilot-handles-data"
         }
       ]
@@ -168,7 +153,7 @@
         {
           "id": "privacy-safeguards",
           "title": "Content exclusions, código público y troubleshooting",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://docs.github.com/en/copilot/concepts/context/content-exclusion"
         }
       ]

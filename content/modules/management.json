@@ -181,7 +181,7 @@
   "a": [
    "copilot"
   ],
-  "e": "El audit log registra eventos administrativos (copilot.*), no prompts."
+  "e": "El audit log registra eventos administrativos (`copilot.*`), no prompts."
  },
  {
   "t": "mc",

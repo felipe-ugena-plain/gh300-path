@@ -1,16 +1,220 @@
 [
-  {"t":"mc","tema":"Revisor en GitHub.com","ref":"copilot-como-revisor-en-githubcom","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github","q":"La rama main exige 1 aprobación. Un PR solo tiene la revisión de Copilot, sin comentarios pendientes. ¿Puede hacerse merge?","o":["Sí, la revisión de Copilot cuenta como aprobación","No: Copilot deja revisiones de comentario que no cuentan para las aprobaciones obligatorias","Sí, si se activa Require conversation resolution","Solo si el repo es público"],"a":1,"e":"Copilot nunca aprueba ni rechaza, y su revisión no cuenta para las aprobaciones obligatorias."},
-  {"t":"mc","tema":"Automatizar","ref":"revision-automatica","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot","q":"Quieres que Copilot revise automáticamente todos los PRs contra la rama por defecto en todos los repos cuyo nombre contiene \"service\" de tu organización. ¿Qué configuras?","o":["El ajuste personal Automatic Copilot code review","Un ruleset de rama a nivel de organización, apuntando a los repos por patrón, con Require a pull request before merging y Request pull request review from Copilot","Una policy de content exclusion","Un workflow de GitHub Actions que llama a la API"],"a":1,"e":"Los rulesets de organización permiten elegir repos por patrón de inclusión o exclusión."},
-  {"t":"mc","tema":"Automatizar","ref":"revision-automatica","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot","q":"Una desarrolladora con Copilot Pro quiere que Copilot revise automáticamente cada PR que ella abra, en cualquier repo. ¿Dónde lo activa?","o":["Settings del repo → Rulesets","Foto de perfil → Your Copilot → Automatic Copilot code review → Enabled","En .github/copilot-instructions.md","No es posible con Pro"],"a":1,"e":"El ajuste personal de revisión automática requiere Pro o Pro+."},
-  {"t":"multi","tema":"Instrucciones","ref":"instrucciones-de-revision","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot","q":"Quieres reglas de revisión de seguridad solo para los archivos TypeScript. ¿Qué es correcto? (Elige dos)","o":["Crear .github/instructions/security.instructions.md","Poner en el frontmatter applyTo: \"**/*.ts,**/*.tsx\"","Ponerlo en .github/prompts/security.prompt.md","Configurarlo en la policy de la organización"],"a":[0,1],"e":"Las path-specific instructions se aplican a code review y al cloud agent en las rutas que coinciden."},
-  {"t":"mc","tema":"Funciones","ref":"que-aporta-copilot-a-la-revision","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process","q":"¿Desde dónde se genera un resumen de PR con Copilot?","o":["Desde el icono de Copilot en el editor de la descripción del PR","Asignando el PR a Copilot","Con /summary en la CLI","Solo desde el IDE"],"a":0,"e":"La función PR summary redacta la descripción con un resumen de cambios y los archivos afectados."},
-  {"t":"mc","tema":"Funciones","ref":"que-aporta-copilot-a-la-revision","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process","q":"Durante la revisión, Copilot señala `eval(userInput)` en JavaScript. ¿Qué propone según el ejemplo de Learn?","o":["Ignorarlo, porque es JavaScript","Sustituirlo por un parser seguro como JSON.parse(), con un parche inline","Borrar la función","Añadir un comentario TODO"],"a":1,"e":"Integrado con Code Scanning, señala vulnerabilidades y propone parches alineados con las guías de seguridad."},
-  {"t":"tf","tema":"Límites","ref":"copilot-como-revisor-en-githubcom","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github","q":"Según Learn, las decisiones de arquitectura y la aprobación final deben quedar en manos de revisores humanos.","a":true,"e":"Copilot es solo consultivo."},
-  {"t":"mc","tema":"Coste","ref":"coste-segun-learn","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process","q":"¿Qué recursos consume Copilot code review en un repositorio privado?","o":["Nada","Solo premium requests / AI credits","AI credits por el modelo y minutos de GitHub Actions por sus capacidades agénticas","Solo minutos de Actions"],"a":2,"e":"En repos públicos el uso de runners es gratis; en privados consume el cómputo de Actions incluido."},
-  {"t":"multi","tema":"Optimizar PRU","ref":"premium-requests-impacto-y-optimizacion","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/5-impact-optimization-premium-request-units","q":"Tu equipo agota las premium requests a mitad de mes por las revisiones. ¿Qué estrategias recomienda Learn? (Elige tres)","o":["Configurar alertas al 75%, 90% y 100% del uso","Reservar las revisiones premium para cambios grandes o de riesgo","Escribir prompts claros para evitar reintentos","Desactivar los tests para compensar"],"a":[0,1,2],"e":"Si el equipo sigue agotándolas de forma constante, Learn sugiere subir de plan."},
-  {"t":"mc","tema":"Aplicar sugerencias","ref":"copilot-como-revisor-en-githubcom","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github","q":"Un compañero comenta \"Replace exec() with a safer function\". Pides a Copilot una solución y propone subprocess.run(). ¿Cuál es el siguiente paso responsable?","o":["Hacer merge directamente","Probar en local, hacer commit y comprobar que los tests pasan","Marcar el comentario como resuelto sin cambios","Pedir a Copilot que apruebe el PR"],"a":1,"e":"Es exactamente el flujo del ejemplo de Learn: las sugerencias se validan con tests."},
-  {"t":"mc","tema":"Funciones","ref":"revision-local-en-el-ide","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot","q":"¿Cuál es la ventaja de pedir una revisión de Copilot en el IDE antes de hacer commit?","o":["Evita usar premium requests","Detecta problemas antes de que lleguen al PR, aplicando tus instrucciones","Aprueba el PR automáticamente","Sustituye a la revisión humana"],"a":1,"e":"Disponible en VS Code y JetBrains. La aprobación final sigue siendo humana."},
-  {"t":"match","tema":"Calidad combinada","ref":"revision-automatica","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot","q":"Empareja cada control con lo que cubre según Learn.","p":[["Copilot code review","Estilo y legibilidad"],["Code scanning","Vulnerabilidades"],["Tests","Funcionalidad"]],"e":"Learn recomienda combinar Copilot con status checks."},
-  {"t":"mc","tema":"Funciones","ref":"que-aporta-copilot-a-la-revision","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process","q":"Un revisor selecciona un bloque en \"Files changed\" y pide \"Suggest a cleaner refactor\". ¿Qué hace Copilot?","o":["Hace commit del refactor en la rama del autor","Genera una sugerencia contextual que el revisor puede copiar en su comentario","Abre un PR nuevo","Rechaza el PR"],"a":1,"e":"Ayuda al revisor; no escribe el trabajo del autor."},
-  {"t":"mc","tema":"Optimizar PRU","ref":"premium-requests-impacto-y-optimizacion","url":"https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/5-impact-optimization-premium-request-units","q":"¿Qué métrica propone Learn para medir el impacto de las revisiones con Copilot?","o":["Número de líneas generadas por Copilot","Lead time del PR (de abierto a mergeado), problemas tras el merge y experiencia del desarrollador","Número de comentarios de Copilot","Tamaño del repositorio"],"a":1,"e":"Ejemplo de Learn: PRs grandes que pasaron de 3 días a 1 día de media."}
+ {
+  "t": "mc",
+  "tema": "Revisor en GitHub.com",
+  "ref": "copilot-como-revisor-en-githubcom",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github",
+  "q": "La rama main exige 1 aprobación. Un PR solo tiene la revisión de Copilot, sin comentarios pendientes. ¿Puede hacerse merge?",
+  "o": [
+   "Sí, la revisión de Copilot cuenta como aprobación",
+   "No: Copilot deja revisiones de comentario que no cuentan para las aprobaciones obligatorias",
+   "Sí, si se activa Require conversation resolution",
+   "Solo si el repo es público"
+  ],
+  "a": 1,
+  "e": "Copilot nunca aprueba ni rechaza, y su revisión no cuenta para las aprobaciones obligatorias."
+ },
+ {
+  "t": "mc",
+  "tema": "Automatizar",
+  "ref": "revision-automatica",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot",
+  "q": "Quieres que Copilot revise automáticamente todos los PRs contra la rama por defecto en todos los repos cuyo nombre contiene \"service\" de tu organización. ¿Qué configuras?",
+  "o": [
+   "El ajuste personal Automatic Copilot code review",
+   "Un ruleset de rama a nivel de organización, apuntando a los repos por patrón, con Require a pull request before merging y Request pull request review from Copilot",
+   "Una policy de content exclusion",
+   "Un workflow de GitHub Actions que llama a la API"
+  ],
+  "a": 1,
+  "e": "Los rulesets de organización permiten elegir repos por patrón de inclusión o exclusión."
+ },
+ {
+  "t": "mc",
+  "tema": "Automatizar",
+  "ref": "revision-automatica",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot",
+  "q": "Una desarrolladora con Copilot Pro quiere que Copilot revise automáticamente cada PR que ella abra, en cualquier repo. ¿Dónde lo activa?",
+  "o": [
+   "Settings del repo → Rulesets",
+   "Foto de perfil → Your Copilot → Automatic Copilot code review → Enabled",
+   "En .github/copilot-instructions.md",
+   "No es posible con Pro"
+  ],
+  "a": 1,
+  "e": "El ajuste personal de revisión automática requiere Pro o Pro+."
+ },
+ {
+  "t": "multi",
+  "tema": "Instrucciones",
+  "ref": "instrucciones-de-revision",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot",
+  "q": "Quieres reglas de revisión de seguridad solo para los archivos TypeScript. ¿Qué es correcto? (Elige dos)",
+  "o": [
+   "Crear `.github/instructions/security.instructions.md`",
+   "Poner en el frontmatter `applyTo: \"**/*.ts,**/*.tsx\"`",
+   "Ponerlo en `.github/prompts/security.prompt.md`",
+   "Configurarlo en la policy de la organización"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "e": "Las path-specific instructions se aplican a code review y al cloud agent en las rutas que coinciden."
+ },
+ {
+  "t": "mc",
+  "tema": "Funciones",
+  "ref": "que-aporta-copilot-a-la-revision",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process",
+  "q": "¿Desde dónde se genera un resumen de PR con Copilot?",
+  "o": [
+   "Desde el icono de Copilot en el editor de la descripción del PR",
+   "Asignando el PR a Copilot",
+   "Con /summary en la CLI",
+   "Solo desde el IDE"
+  ],
+  "a": 0,
+  "e": "La función PR summary redacta la descripción con un resumen de cambios y los archivos afectados."
+ },
+ {
+  "t": "mc",
+  "tema": "Funciones",
+  "ref": "que-aporta-copilot-a-la-revision",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process",
+  "q": "Durante la revisión, Copilot señala `eval(userInput)` en JavaScript. ¿Qué propone según el ejemplo de Learn?",
+  "o": [
+   "Ignorarlo, porque es JavaScript",
+   "Sustituirlo por un parser seguro como JSON.parse(), con un parche inline",
+   "Borrar la función",
+   "Añadir un comentario TODO"
+  ],
+  "a": 1,
+  "e": "Integrado con Code Scanning, señala vulnerabilidades y propone parches alineados con las guías de seguridad."
+ },
+ {
+  "t": "tf",
+  "tema": "Límites",
+  "ref": "copilot-como-revisor-en-githubcom",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github",
+  "q": "Según Learn, las decisiones de arquitectura y la aprobación final deben quedar en manos de revisores humanos.",
+  "a": true,
+  "e": "Copilot es solo consultivo."
+ },
+ {
+  "t": "mc",
+  "tema": "Coste",
+  "ref": "coste-segun-learn",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process",
+  "q": "¿Qué recursos consume Copilot code review en un repositorio privado?",
+  "o": [
+   "Nada",
+   "Solo premium requests / AI credits",
+   "AI credits por el modelo y minutos de GitHub Actions por sus capacidades agénticas",
+   "Solo minutos de Actions"
+  ],
+  "a": 2,
+  "e": "En repos públicos el uso de runners es gratis; en privados consume el cómputo de Actions incluido."
+ },
+ {
+  "t": "multi",
+  "tema": "Optimizar PRU",
+  "ref": "premium-requests-impacto-y-optimizacion",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/5-impact-optimization-premium-request-units",
+  "q": "Tu equipo agota las premium requests a mitad de mes por las revisiones. ¿Qué estrategias recomienda Learn? (Elige tres)",
+  "o": [
+   "Configurar alertas al 75%, 90% y 100% del uso",
+   "Reservar las revisiones premium para cambios grandes o de riesgo",
+   "Escribir prompts claros para evitar reintentos",
+   "Desactivar los tests para compensar"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "Si el equipo sigue agotándolas de forma constante, Learn sugiere subir de plan."
+ },
+ {
+  "t": "mc",
+  "tema": "Aplicar sugerencias",
+  "ref": "copilot-como-revisor-en-githubcom",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/3-copilot-reviewer-github",
+  "q": "Un compañero comenta \"Replace exec() with a safer function\". Pides a Copilot una solución y propone subprocess.run(). ¿Cuál es el siguiente paso responsable?",
+  "o": [
+   "Hacer merge directamente",
+   "Probar en local, hacer commit y comprobar que los tests pasan",
+   "Marcar el comentario como resuelto sin cambios",
+   "Pedir a Copilot que apruebe el PR"
+  ],
+  "a": 1,
+  "e": "Es exactamente el flujo del ejemplo de Learn: las sugerencias se validan con tests."
+ },
+ {
+  "t": "mc",
+  "tema": "Funciones",
+  "ref": "revision-local-en-el-ide",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot",
+  "q": "¿Cuál es la ventaja de pedir una revisión de Copilot en el IDE antes de hacer commit?",
+  "o": [
+   "Evita usar premium requests",
+   "Detecta problemas antes de que lleguen al PR, aplicando tus instrucciones",
+   "Aprueba el PR automáticamente",
+   "Sustituye a la revisión humana"
+  ],
+  "a": 1,
+  "e": "Disponible en VS Code y JetBrains. La aprobación final sigue siendo humana."
+ },
+ {
+  "t": "match",
+  "tema": "Calidad combinada",
+  "ref": "revision-automatica",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/4-issues-early-automated-reviews-copilot",
+  "q": "Empareja cada control con lo que cubre según Learn.",
+  "p": [
+   [
+    "Copilot code review",
+    "Estilo y legibilidad"
+   ],
+   [
+    "Code scanning",
+    "Vulnerabilidades"
+   ],
+   [
+    "Tests",
+    "Funcionalidad"
+   ]
+  ],
+  "e": "Learn recomienda combinar Copilot con status checks."
+ },
+ {
+  "t": "mc",
+  "tema": "Funciones",
+  "ref": "que-aporta-copilot-a-la-revision",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/2-github-copilot-review-process",
+  "q": "Un revisor selecciona un bloque en \"Files changed\" y pide \"Suggest a cleaner refactor\". ¿Qué hace Copilot?",
+  "o": [
+   "Hace commit del refactor en la rama del autor",
+   "Genera una sugerencia contextual que el revisor puede copiar en su comentario",
+   "Abre un PR nuevo",
+   "Rechaza el PR"
+  ],
+  "a": 1,
+  "e": "Ayuda al revisor; no escribe el trabajo del autor."
+ },
+ {
+  "t": "mc",
+  "tema": "Optimizar PRU",
+  "ref": "premium-requests-impacto-y-optimizacion",
+  "url": "https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot/5-impact-optimization-premium-request-units",
+  "q": "¿Qué métrica propone Learn para medir el impacto de las revisiones con Copilot?",
+  "o": [
+   "Número de líneas generadas por Copilot",
+   "Lead time del PR (de abierto a mergeado), problemas tras el merge y experiencia del desarrollador",
+   "Número de comentarios de Copilot",
+   "Tamaño del repositorio"
+  ],
+  "a": 1,
+  "e": "Ejemplo de Learn: PRs grandes que pasaron de 3 días a 1 día de media."
+ }
 ]

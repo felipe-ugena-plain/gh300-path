@@ -413,7 +413,7 @@ function route() {
       return `<section class="dom"><div class="dbar" style="background:${d.color}"><small>${esc(d.weight)} del examen · ${esc(d.en)}</small><h2>${esc(d.title)}</h2>
         <div class="meter"><i style="width:${st.ready * 100}%"></i></div></div>
         <div class="mods">${d.modules.map((m, k) => modCard(m, d, k)).join('')}
-        ${en ? `<div class="mod"><div class="dot" style="background:${d.color}">EN</div><div><h3>Práctica en inglés</h3><div class="meta">${en} preguntas al estilo del examen · ${stats(BANK[d.id]).seen} vistas</div>
+        ${en ? `<div class="mod"><div class="dot" style="background:${d.color}">EN</div><div><h3>Banco en inglés (versión anterior)</h3><div class="meta">${en} preguntas · ${stats(BANK[d.id]).seen} vistas · sin fuentes enlazadas</div>
           <button class="btn sm ghost" data-act="bank" data-d="${d.id}">Practicar 10</button></div></div>` : ''}</div></section>`; }).join('')}
     <p class="note">${esc(IDX.outline)}. Contenido actualizado el ${esc(IDX.updated)}.</p></div>`;
 }
@@ -502,11 +502,12 @@ function review() {
   $('#enChk').onchange = e => { S.en = e.target.checked; save(); review(); };
 }
 function simIntro() {
+  setTimeout(() => { const c = $('#exEn'); if (c) c.onchange = e => { S.examEn = e.target.checked; save(); }; });
   const last = S.exams.slice(-5).reverse();
-  app.innerHTML = `<div class="wrap"><h1 class="page">Simulacro de examen</h1><p class="sub">Unas 50 preguntas en inglés, repartidas según el peso de cada dominio, 100 minutos y nota sobre 1000 (se aprueba con 700). No hay corrección hasta el final.</p>
-    <div class="card"><button class="btn okb wide" data-act="exam">Empezar simulacro</button>
+  app.innerHTML = `<div class="wrap"><h1 class="page">Simulacro de examen</h1><p class="sub">50 preguntas de los módulos, repartidas según el peso de cada dominio, 100 minutos y nota sobre 1000 (se aprueba con 700). No hay corrección hasta el final.</p>
+    <div class="card"><label class="chk"><input type="checkbox" id="exEn" ${S.examEn ? 'checked' : ''}> Mezclar también el banco en inglés (versión anterior)</label><button class="btn okb wide" data-act="exam">Empezar simulacro</button>
     ${last.length ? `<p style="margin-top:14px">Últimos: ${last.map(x => `<span class="chip ${x.score >= 700 ? 'ok' : 'bad'}">${x.score} · ${esc(x.date)}</span>`).join(' ')}</p>` : ''}</div>
-    <p class="note">La nota es un porcentaje escalado a 1000. El examen real usa su propio escalado.</p></div>`;
+    <p class="note">La nota es un porcentaje escalado a 1000. El examen real (en inglés) usa su propio escalado.</p></div>`;
 }
 function progress() {
   const wt = IDX.domains.reduce((a, d) => a + d.w, 0), readiness = IDX.domains.reduce((a, d) => a + stats(domQs(d.id)).ready * d.w, 0) / wt;
@@ -538,7 +539,8 @@ function syncCard() {
 // ---------- simulacro ----------
 function startExam() {
   const wt = IDX.domains.reduce((a, d) => a + d.w, 0);
-  const qs = IDX.domains.flatMap(d => shuffle(BANK[d.id]).slice(0, Math.round(50 * d.w / wt)));
+  const pool = d => ALLQ.filter(q => q.domain === d && (q.src === 'es' || S.examEn));
+  const qs = IDX.domains.flatMap(d => shuffle(pool(d.id)).slice(0, Math.round(50 * d.w / wt)));
   E = { cs: shuffle(qs).map(prep), idx: 0, end: Date.now() + 100 * 60e3, confirm: false };
   go('examen');
 }
@@ -550,7 +552,7 @@ function exam() {
   app.innerHTML = `<div class="lesson"><div class="lhead"><button class="x" data-act="quitexam" aria-label="Salir">✕</button>
     <div class="prog"><i style="width:${(n - un) / n * 100}%;background:var(--brand)"></i></div><span class="timer" id="timer">${clock(E.end - Date.now())}</span></div>
     <div class="palette">${E.cs.map((x, i) => `<button class="${ready(x) ? 'ans' : ''} ${i === E.idx ? 'now' : ''}" data-act="jump" data-i="${i}">${i + 1}</button>`).join('')}</div>
-    <div class="kind" style="color:${d.color}">Question ${E.idx + 1} of ${n} · ${KIND_EN[q.t]}</div>
+    <div class="kind" style="color:${d.color}">Pregunta ${E.idx + 1} de ${n} · ${(q.src === 'en' ? KIND_EN : KIND)[q.t]}</div>
     <h1 class="qtext">${inl(q.q)}</h1>${controls(c, false)}</div>
     <div class="foot"><div class="in"><button class="btn ghost" data-act="prev" ${E.idx ? '' : 'disabled'}>Anterior</button>
     <button class="btn ${E.confirm ? 'badb' : 'ghost'}" data-act="submit">${E.confirm ? `Confirmar${un ? ` (${un} sin responder)` : ''}` : 'Entregar'}</button>
