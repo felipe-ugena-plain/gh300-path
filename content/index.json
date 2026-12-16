@@ -25,13 +25,13 @@
         {
           "id": "intro-copilot",
           "title": "Introducción a GitHub Copilot",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/introduction-to-github-copilot/"
         },
         {
           "id": "across-environments",
           "title": "Copilot en el IDE, Chat, GitHub.com, CLI y la Copilot App",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/github-copilot-across-environments/"
         },
         {
@@ -87,7 +87,7 @@
         {
           "id": "responsible-ai",
           "title": "IA responsable con GitHub Copilot",
-          "status": "soon",
+          "status": "ready",
           "learn": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/"
         },
         {
