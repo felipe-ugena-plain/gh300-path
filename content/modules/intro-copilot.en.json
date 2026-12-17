@@ -1,14 +1,150 @@
 [
- {"q":"A company needs centralized policies, the public code filter and IP indemnity, but doesn't need to personalize Copilot with its internal code. What is the minimum plan that covers this?","o":["Copilot Pro+","Copilot Max","Copilot Business","Copilot Enterprise"],"e":"Business includes centralized management, code referencing and public code filtering, and IP indemnity. Enterprise adds personalization with internal code."},
- {"q":"Which capability distinguishes Copilot Enterprise from Business according to Learn?","o":["IP indemnity","Personalized suggestions based on internal/private code, and GitHub Enterprise Cloud integration","Public code filter","Organization policies"],"e":"Enterprise adds organization-wide customization, AI-powered search and documentation, and PR tags and summaries."},
- {"q":"At the office, Copilot can't connect and you suspect the corporate proxy. Which VS Code command does Learn recommend?","o":["Developer: Reload Window","GitHub Copilot: Collect Diagnostics","Git: Fetch","Copilot: Generate Unit Tests"],"e":"Collect Diagnostics is the tool for network, firewall or proxy issues."},
- {"q":"You open the extension logs with Developer: Open Log File and they're empty. What's next according to Learn?","o":["Reinstall the operating system","Help → Toggle Developer Tools to view the Electron logs","Clear the npm cache","Change plans"],"e":"Learn suggests Developer Tools when the extension logs are empty."},
- {"q":"You want to stop getting suggestions in Markdown files without losing them in Python. What do you do in VS Code?","o":["Disable completions (global)","Disable completions for Markdown from the status icon","A content exclusion for `*.md`","Sign out"],"e":"Per-language disabling is a personal preference. Content exclusions are an organizational security measure."},
- {"q":"You want to see other alternatives to the current inline suggestion on Windows. What do you do?","o":["Press Alt+] or use the light bulb icon","Press Ctrl+Z","Press Tab twice","Open the Command Palette and choose Explain This"],"e":"On Mac it's Option+]."},
- {"q":"Which ways of asking Copilot for an explanation or tests does Learn describe? (Choose three)","o":["Select code → right-click → Copilot: Explain This","Command Palette → Copilot: Generate Unit Tests","/tests in inline chat","Paste the code into an issue"],"e":"You can also ask in Copilot Chat."},
- {"q":"You type `# Function to reverse a string` and press Enter. Which technique are you using?","o":["Inline chat","Comment to code: Copilot suggests the implementation from the comment","A slash command","Code review"],"e":"Learn shows it suggesting return s[::-1]."},
- {"q":"How do you use Copilot from Slack or Microsoft Teams according to Learn?","o":["It isn't possible","By mentioning @GitHub in the conversation","By installing the CLI","With a prompt file"],"e":"Copilot is available in IDEs, GitHub.com, the terminal, the desktop app, GitHub Mobile and Slack/Teams."},
- {"q":"Where do you find your account's Copilot settings on GitHub.com?","o":["Repository → Settings → Copilot","Profile picture → Settings → Code, planning, and automation → Copilot","Insights → Copilot","Marketplace → Copilot"],"e":"That's where you manage your personal Copilot settings."},
- {"q":"The models you can choose in Copilot depend on your plan, the surface you use and your organization's policies.","e":"Copilot supports models from OpenAI, Anthropic, Google and others."},
- {"q":"A teammate wants to use Copilot Chat only on GitHub.com. What must they install?","o":["The VS Code extension","Nothing: GitHub.com needs no extension","The CLI","Docker"],"e":"Extensions are for IDEs such as VS Code, Visual Studio, JetBrains or Neovim."}
+ {
+  "q": "A company needs centralized policies, the public code filter and IP indemnity, but doesn't need to personalize Copilot with its internal code. What is the minimum plan that covers this?",
+  "o": [
+   "Copilot Pro+",
+   "Copilot Max",
+   "Copilot Business",
+   "Copilot Enterprise"
+  ],
+  "e": "Business includes centralized management, code referencing and public code filtering, and IP indemnity. Enterprise adds personalization with internal code."
+ },
+ {
+  "q": "Which capability distinguishes Copilot Enterprise from Business according to Learn?",
+  "o": [
+   "IP indemnity",
+   "Personalized suggestions based on internal/private code, and GitHub Enterprise Cloud integration",
+   "Public code filter",
+   "Organization policies"
+  ],
+  "e": "Enterprise adds organization-wide customization, AI-powered search and documentation, and PR tags and summaries."
+ },
+ {
+  "q": "At the office, Copilot can't connect and you suspect the corporate proxy. Which VS Code command does Learn recommend?",
+  "o": [
+   "Developer: Reload Window",
+   "GitHub Copilot: Collect Diagnostics",
+   "Git: Fetch",
+   "Copilot: Generate Unit Tests"
+  ],
+  "e": "Collect Diagnostics is the tool for network, firewall or proxy issues."
+ },
+ {
+  "q": "You open the extension logs with Developer: Open Log File and they're empty. What's next according to Learn?",
+  "o": [
+   "Reinstall the operating system",
+   "Help → Toggle Developer Tools to view the Electron logs",
+   "Clear the npm cache",
+   "Change plans"
+  ],
+  "e": "Learn suggests Developer Tools when the extension logs are empty."
+ },
+ {
+  "q": "You want to stop getting suggestions in Markdown files without losing them in Python. What do you do in VS Code?",
+  "o": [
+   "Disable completions (global)",
+   "Disable completions for Markdown from the status icon",
+   "A content exclusion for `*.md`",
+   "Sign out"
+  ],
+  "e": "Per-language disabling is a personal preference. Content exclusions are an organizational security measure."
+ },
+ {
+  "q": "You want to see other alternatives to the current inline suggestion on Windows. What do you do?",
+  "o": [
+   "Press Alt+] or use the light bulb icon",
+   "Press Ctrl+Z",
+   "Press Tab twice",
+   "Open the Command Palette and choose Explain This"
+  ],
+  "e": "On Mac it's Option+]."
+ },
+ {
+  "q": "Which ways of asking Copilot for an explanation or tests does Learn describe? (Choose three)",
+  "o": [
+   "Select code → right-click → Copilot: Explain This",
+   "Command Palette → Copilot: Generate Unit Tests",
+   "/tests in inline chat",
+   "Paste the code into an issue"
+  ],
+  "e": "You can also ask in Copilot Chat."
+ },
+ {
+  "q": "You type `# Function to reverse a string` and press Enter. Which technique are you using?",
+  "o": [
+   "Inline chat",
+   "Comment to code: Copilot suggests the implementation from the comment",
+   "A slash command",
+   "Code review"
+  ],
+  "e": "Learn shows it suggesting return s[::-1]."
+ },
+ {
+  "q": "How do you use Copilot from Slack or Microsoft Teams according to Learn?",
+  "o": [
+   "It isn't possible",
+   "By mentioning @GitHub in the conversation",
+   "By installing the CLI",
+   "With a prompt file"
+  ],
+  "e": "Copilot is available in IDEs, GitHub.com, the terminal, the desktop app, GitHub Mobile and Slack/Teams."
+ },
+ {
+  "q": "Where do you find your account's Copilot settings on GitHub.com?",
+  "o": [
+   "Repository → Settings → Copilot",
+   "Profile picture → Settings → Code, planning, and automation → Copilot",
+   "Insights → Copilot",
+   "Marketplace → Copilot"
+  ],
+  "e": "That's where you manage your personal Copilot settings."
+ },
+ {
+  "q": "The models you can choose in Copilot depend on your plan, the surface you use and your organization's policies.",
+  "e": "Copilot supports models from OpenAI, Anthropic, Google and others."
+ },
+ {
+  "q": "A teammate wants to use Copilot Chat only on GitHub.com. What must they install?",
+  "o": [
+   "The VS Code extension",
+   "Nothing: GitHub.com needs no extension",
+   "The CLI",
+   "Docker"
+  ],
+  "e": "Extensions are for IDEs such as VS Code, Visual Studio, JetBrains or Neovim."
+ },
+ {
+  "q": "A company runs GitHub Enterprise Server (on-premises) and wants to enable Copilot on that instance. What do the current docs say?",
+  "o": [
+   "It needs the Enterprise plan",
+   "Copilot is not currently available for GitHub Enterprise Server",
+   "Copilot Business is enough",
+   "Only with the Max plan"
+  ],
+  "e": "Docs: \"Copilot is not currently available for GitHub Enterprise Server\". Enterprise is designed for GitHub Enterprise Cloud."
+ },
+ {
+  "q": "A Copilot Free user wants to manually pick a specific model in chat. What happens?",
+  "o": [
+   "They can pick any model",
+   "Free only uses automatic model selection",
+   "They can only pick premium models",
+   "An organization policy must enable it"
+  ],
+  "e": "Copilot Free (and Student) use automatic model selection; choosing a model requires a paid plan."
+ },
+ {
+  "q": "Copilot CLI and the Copilot app are included in every Copilot plan.",
+  "e": "Docs: every plan includes Copilot CLI and the Copilot app."
+ },
+ {
+  "q": "Which plan is specifically designed for companies on GitHub Enterprise Cloud that need the highest feature level and centralized management?",
+  "o": [
+   "Copilot Pro+",
+   "Copilot Business",
+   "Copilot Enterprise",
+   "Copilot Max"
+  ],
+  "e": "Copilot Enterprise is designed for enterprises using GitHub Enterprise Cloud. Pro+ and Max are individual plans."
+ }
 ]

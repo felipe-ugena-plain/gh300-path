@@ -1,6 +1,6 @@
 // Service worker: funciona sin conexión. Sube VERSION al publicar cambios en la app (index.html).
 // El contenido (content/) se pide primero a la red, así que las lecturas y preguntas nuevas llegan sin tocar este archivo.
-const VERSION = 'v4.0.0';
+const VERSION = 'v4.1.0';
 const CACHE = 'gh300-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './content/index.json'];
 self.addEventListener('install', e => {

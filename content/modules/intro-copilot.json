@@ -176,5 +176,59 @@
   ],
   "a": 1,
   "e": "Las extensiones son para IDEs como VS Code, Visual Studio, JetBrains o Neovim."
+ },
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "disponibilidad-actual-github-docs",
+  "url": "https://docs.github.com/en/copilot/get-started/plans",
+  "q": "Una empresa usa GitHub Enterprise Server (on-premises) y quiere activar Copilot en esa instancia. ¿Qué dice la documentación actual?",
+  "o": [
+   "Necesita el plan Enterprise",
+   "Copilot no está disponible actualmente para GitHub Enterprise Server",
+   "Basta con Copilot Business",
+   "Solo con el plan Max"
+  ],
+  "a": 1,
+  "e": "Docs: \"Copilot is not currently available for GitHub Enterprise Server\". Enterprise está pensado para GitHub Enterprise Cloud."
+ },
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "disponibilidad-actual-github-docs",
+  "url": "https://docs.github.com/en/copilot/get-started/plans",
+  "q": "Un usuario de Copilot Free quiere elegir manualmente un modelo concreto en el chat. ¿Qué ocurre?",
+  "o": [
+   "Puede elegir cualquier modelo",
+   "Free solo usa selección automática de modelo",
+   "Solo puede elegir modelos premium",
+   "Debe activarlo una política de organización"
+  ],
+  "a": 1,
+  "e": "Copilot Free (y Student) usan selección automática de modelo; para elegir modelo se necesita un plan de pago."
+ },
+ {
+  "t": "tf",
+  "tema": "Planes",
+  "ref": "disponibilidad-actual-github-docs",
+  "url": "https://docs.github.com/en/copilot/get-started/plans",
+  "q": "Copilot CLI y la Copilot app están incluidos en todos los planes de Copilot.",
+  "a": true,
+  "e": "Docs: todos los planes incluyen Copilot CLI y la Copilot app."
+ },
+ {
+  "t": "mc",
+  "tema": "Planes",
+  "ref": "disponibilidad-actual-github-docs",
+  "url": "https://docs.github.com/en/copilot/get-started/plans",
+  "q": "¿Qué plan está pensado específicamente para empresas en GitHub Enterprise Cloud que necesitan el mayor nivel de funciones y gestión centralizada?",
+  "o": [
+   "Copilot Pro+",
+   "Copilot Business",
+   "Copilot Enterprise",
+   "Copilot Max"
+  ],
+  "a": 2,
+  "e": "Copilot Enterprise está diseñado para empresas que usan GitHub Enterprise Cloud. Pro+ y Max son planes individuales."
  }
 ]

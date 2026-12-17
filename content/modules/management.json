@@ -230,5 +230,20 @@
   "q": "Una organización puede permitir Copilot CLI sin permitir la GitHub Copilot app, porque tienen policies de cliente independientes.",
   "a": true,
   "e": "Son policies separadas e independientes."
+ },
+ {
+  "t": "mc",
+  "tema": "Spaces",
+  "ref": "knowledge-bases-retiradas",
+  "url": "https://github.blog/changelog/2025-08-20-sunset-notice-copilot-knowledge-bases/",
+  "q": "Una pregunta de práctica menciona \"knowledge bases\" de Copilot Enterprise. ¿Qué función las sustituye hoy?",
+  "o": [
+   "Copilot Extensions",
+   "Copilot Spaces",
+   "Content exclusions",
+   "Custom instructions de organización"
+  ],
+  "a": 1,
+  "e": "Las knowledge bases se retiraron el 1 de noviembre de 2025 y las sustituyen los Copilot Spaces."
  }
 ]

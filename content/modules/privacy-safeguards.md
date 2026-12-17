@@ -115,6 +115,19 @@ git@github.com:*/copilot:
 | **Respuestas sin sentido** | Es la naturaleza probabilística del modelo, **no una brecha de seguridad**. Para el agente, revisa sus llamadas a tools y deshaz cambios; reenvía, cambia de modelo o añade instrucciones explícitas |
 | **Red, proxy o certificados** | **GitHub Copilot: Collect Diagnostics**; configurar el proxy y los certificados; permitir los dominios de Copilot en el firewall |
 
+## Content exclusion frente a .gitignore y code referencing
+
+> Fuentes: [Docs: Excluding content](https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot) · [Docs: code referencing](https://docs.github.com/en/copilot/concepts/completions/code-referencing)
+
+| | Qué controla | Dirección |
+|---|---|---|
+| **`.gitignore`** | Qué archivos **rastrea Git**. No tiene nada que ver con Copilot | — |
+| **Content exclusion** | Qué contenido **puede leer Copilot como contexto**. Los archivos **siguen en el repo** y bajo control de versiones | **Entrada** (lo que entra al prompt) |
+| **Suggestions matching public code / code referencing** | Qué **sugerencias se muestran** si coinciden con código público | **Salida** (lo que devuelve) |
+
+- **Quién puede gestionar las exclusiones:** **administradores del repositorio**, **propietarios de la organización** y **propietarios de la enterprise**.
+  - Quien tiene el rol **Maintain** en un repo **puede verlas, pero no editarlas**.
+
 ## Trampas típicas del examen
 
 - **Repo** (admins) → afecta a todos los usuarios de la enterprise en ese repo. **Organización** → usuarios con seat de esa organización. **Enterprise** → todos.

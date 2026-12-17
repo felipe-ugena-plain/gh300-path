@@ -87,6 +87,26 @@ Objetivos del módulo oficial:
   - **larga**: no más de **una vez cada cuatro semanas**, idealmente al final de las fases de evaluación y adopción (dinámica de equipo, *code reviews*, tiempo hasta producción);
   - respuestas **anónimas**; seguir tendencias en herramientas de BI.
 
+### Métricas de uso de Copilot (GitHub Docs)
+
+> Fuente: [Docs: Copilot usage metrics](https://docs.github.com/en/copilot/concepts/copilot-usage-metrics/copilot-metrics)
+
+- **Qué miden:**
+  - adopción;
+  - uso por función (*engagement*);
+  - **tasa de aceptación**;
+  - **líneas de código** sugeridas, añadidas o borradas;
+  - **ciclo de vida de los PR** (creación, merge, tiempo hasta el merge, revisiones);
+  - cohortes;
+  - **repository insights**.
+- **Dónde:** dashboards (usage, code generation, impact, repository insights) y las **APIs de métricas** (y exportaciones NDJSON), por enterprise u organización.
+- **Qué no miden:** la **asignación de licencias**. Para eso está la **API de gestión de usuarios de Copilot**.
+- **Retraso:** los datos de un día están disponibles en **dos días UTC completos**.
+- **Cuidado al interpretarlas:**
+  - las métricas de varias organizaciones **se solapan**: **no las sumes** para sacar el total de la enterprise;
+  - las comparaciones muestran **asociación, no causalidad**;
+  - el detalle por IDE requiere **telemetría activada**.
+
 ## Trampas típicas del examen
 
 - Copilot **no recoge requisitos** y **no despliega**: ayuda en esas fases, pero no las ejecuta.

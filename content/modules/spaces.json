@@ -1,14 +1,221 @@
 [
-  {"t":"mc","tema":"Permisos","ref":"compartir-descubrir-y-gobernar","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/3-share-discover-govern","q":"Creas un Space de organización con archivos de un repo privado al que solo tiene acceso tu equipo, y lo haces visible para toda la org. Alguien de otro equipo le pregunta. ¿Qué ocurre?","o":["Ve las respuestas con el contenido privado, porque el Space es visible","Las respuestas no incluirán el contenido del repo privado: un Space no concede acceso nuevo","El Space queda bloqueado para toda la organización","GitHub le da acceso de lectura automáticamente"],"a":1,"e":"\"Security follows GitHub's existing permissions. A Space doesn't grant new access.\""},
-  {"t":"mc","tema":"Crear","ref":"crear-un-space","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space","q":"Cambias la descripción de un Space para que diga \"responde siempre con ejemplos en Python\", pero las respuestas no cambian. ¿Por qué?","o":["Hay que esperar 30 minutos","La descripción no afecta a las respuestas; ese tipo de guía va en Instructions","Solo funciona en repos públicos","Hay que volver a subir los archivos"],"a":1,"e":"Instructions es el texto libre que orienta a Copilot dentro del Space."},
-  {"t":"multi","tema":"Contexto","ref":"tipos-de-contexto","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space","q":"¿Qué puedes añadir como contexto a un Space? (Elige tres)","o":["Archivos y carpetas de repositorios de GitHub","URLs de issues y pull requests","Archivos subidos desde tu equipo (imágenes, documentos, hojas de cálculo)","Acceso de escritura a repos de otras organizaciones"],"a":[0,1,2],"e":"También puedes añadir texto libre (notas, transcripciones) e instrucciones."},
-  {"t":"tf","tema":"Contexto","ref":"tipos-de-contexto","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space","q":"Si se actualiza un archivo del repositorio que está enlazado en un Space, hay que volver a adjuntarlo para que Copilot vea la versión nueva.","a":false,"e":"Los Spaces siempre usan la última versión de la rama principal del repositorio."},
-  {"t":"mc","tema":"Buenas prácticas","ref":"buenas-practicas-que-hacer-y-que-no","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/6-working-guide-space","q":"Tu Space de \"todo sobre la plataforma\" tiene 40 fuentes y empieza a dar avisos de tamaño y respuestas imprecisas. ¿Qué recomienda Learn?","o":["Añadir más fuentes para dar más contexto","Reducir fuentes o dividirlo en Spaces más pequeños, cada uno para una tarea","Cambiar a un modelo con más contexto","Mover todo el contenido a notas de texto libre"],"a":1,"e":"Un Space debe centrarse en una tarea y respetar los límites de contexto del modelo."},
-  {"t":"mc","tema":"Buenas prácticas","ref":"buenas-practicas-que-hacer-y-que-no","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/6-working-guide-space","q":"En un Space escribes \"@laura revisa esto\" esperando que Laura reciba un aviso. ¿Qué ocurre?","o":["Laura recibe una notificación","Nada: las menciones de usuarios en un Space no notifican a nadie","Se crea un issue asignado a Laura","Copilot comparte el Space con Laura"],"a":1,"e":"Tampoco se pueden invocar extensiones de Copilot desde un Space."},
-  {"t":"mc","tema":"Gobierno","ref":"compartir-descubrir-y-gobernar","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/3-share-discover-govern","q":"Necesitas añadir al Space las credenciales de acceso de un entorno de pruebas para que Copilot las use en sus respuestas. ¿Qué haces?","o":["Pegarlas en una nota de texto libre","No incluirlas: no se pegan datos sensibles en notas; enlaza archivos versionados con sus permisos","Subirlas como imagen","Ponerlas en la descripción"],"a":1,"e":"Learn insiste en no pegar datos sensibles y en eliminar material confidencial."},
-  {"t":"multi","tema":"Gobierno","ref":"compartir-descubrir-y-gobernar","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/3-share-discover-govern","q":"¿Qué prácticas de gobierno recomienda Learn para un Space de equipo? (Elige tres)","o":["Asignar un responsable de mantenerlo","Incluir 1–3 ejemplos canónicos de buena respuesta","Revisarlo periódicamente (validar enlaces, probar prompts, podar fuentes)","Dar acceso de administrador a todos los usuarios"],"a":[0,1,2],"e":"También recomienda una nota \"How to use this Space\" al inicio de las instrucciones."},
-  {"t":"match","tema":"Elegir función","ref":"spaces-frente-a-otras-funciones","url":"https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces","q":"Empareja cada necesidad con la función adecuada.","p":[["Contexto curado y compartible para onboarding","Copilot Spaces"],["Reglas que se aplican siempre en el repo","Custom instructions"],["Tarea reutilizable a demanda en el chat","Prompt file"],["Crear una app desde lenguaje natural","GitHub Spark"]],"e":"Distinguir estas cuatro funciones es una pregunta muy frecuente."},
-  {"t":"mc","tema":"Buenas prácticas","ref":"buenas-practicas-que-hacer-y-que-no","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/6-working-guide-space","q":"Las respuestas de tu Space se desvían del estilo que quieres. ¿Cuál es la primera medida recomendada?","o":["Crear un Space nuevo desde cero","Ajustar las instrucciones, añadir 1–3 ejemplos buenos y eliminar fuentes ruidosas","Cambiar el propietario del Space","Mencionar @copilot"],"a":1,"e":"Además, el orden de las fuentes influye: pon primero las más importantes."},
-  {"t":"fill","tema":"Crear","ref":"crear-un-space","url":"https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space","q":"Completa la URL para crear un Space: https://github.com/______","a":["copilot/spaces"],"e":"Desde github.com/copilot/spaces pulsas Create space."},
-  {"t":"mc","tema":"Uso en el IDE","ref":"spaces-en-el-ide","url":"https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces","q":"¿Cómo usas un Copilot Space desde VS Code?","o":["No es posible","A través del GitHub MCP Server","Copiando su contenido en un prompt file","Con la extensión Spark"],"a":1,"e":"El GitHub MCP Server expone los Spaces a los agentes del IDE."}
+ {
+  "t": "mc",
+  "tema": "Permisos",
+  "ref": "compartir-descubrir-y-gobernar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/3-share-discover-govern",
+  "q": "Creas un Space de organización con archivos de un repo privado al que solo tiene acceso tu equipo, y lo haces visible para toda la org. Alguien de otro equipo le pregunta. ¿Qué ocurre?",
+  "o": [
+   "Ve las respuestas con el contenido privado, porque el Space es visible",
+   "Las respuestas no incluirán el contenido del repo privado: un Space no concede acceso nuevo",
+   "El Space queda bloqueado para toda la organización",
+   "GitHub le da acceso de lectura automáticamente"
+  ],
+  "a": 1,
+  "e": "\"Security follows GitHub's existing permissions. A Space doesn't grant new access.\""
+ },
+ {
+  "t": "mc",
+  "tema": "Crear",
+  "ref": "crear-un-space",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space",
+  "q": "Cambias la descripción de un Space para que diga \"responde siempre con ejemplos en Python\", pero las respuestas no cambian. ¿Por qué?",
+  "o": [
+   "Hay que esperar 30 minutos",
+   "La descripción no afecta a las respuestas; ese tipo de guía va en Instructions",
+   "Solo funciona en repos públicos",
+   "Hay que volver a subir los archivos"
+  ],
+  "a": 1,
+  "e": "Instructions es el texto libre que orienta a Copilot dentro del Space."
+ },
+ {
+  "t": "multi",
+  "tema": "Contexto",
+  "ref": "tipos-de-contexto",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space",
+  "q": "¿Qué puedes añadir como contexto a un Space? (Elige tres)",
+  "o": [
+   "Archivos y carpetas de repositorios de GitHub",
+   "URLs de issues y pull requests",
+   "Archivos subidos desde tu equipo (imágenes, documentos, hojas de cálculo)",
+   "Acceso de escritura a repos de otras organizaciones"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "También puedes añadir texto libre (notas, transcripciones) e instrucciones."
+ },
+ {
+  "t": "tf",
+  "tema": "Contexto",
+  "ref": "tipos-de-contexto",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space",
+  "q": "Si se actualiza un archivo del repositorio que está enlazado en un Space, hay que volver a adjuntarlo para que Copilot vea la versión nueva.",
+  "a": false,
+  "e": "Los Spaces siempre usan la última versión de la rama principal del repositorio."
+ },
+ {
+  "t": "mc",
+  "tema": "Buenas prácticas",
+  "ref": "buenas-practicas-que-hacer-y-que-no",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/6-working-guide-space",
+  "q": "Tu Space de \"todo sobre la plataforma\" tiene 40 fuentes y empieza a dar avisos de tamaño y respuestas imprecisas. ¿Qué recomienda Learn?",
+  "o": [
+   "Añadir más fuentes para dar más contexto",
+   "Reducir fuentes o dividirlo en Spaces más pequeños, cada uno para una tarea",
+   "Cambiar a un modelo con más contexto",
+   "Mover todo el contenido a notas de texto libre"
+  ],
+  "a": 1,
+  "e": "Un Space debe centrarse en una tarea y respetar los límites de contexto del modelo."
+ },
+ {
+  "t": "mc",
+  "tema": "Buenas prácticas",
+  "ref": "buenas-practicas-que-hacer-y-que-no",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/6-working-guide-space",
+  "q": "En un Space escribes \"@laura revisa esto\" esperando que Laura reciba un aviso. ¿Qué ocurre?",
+  "o": [
+   "Laura recibe una notificación",
+   "Nada: las menciones de usuarios en un Space no notifican a nadie",
+   "Se crea un issue asignado a Laura",
+   "Copilot comparte el Space con Laura"
+  ],
+  "a": 1,
+  "e": "Tampoco se pueden invocar extensiones de Copilot desde un Space."
+ },
+ {
+  "t": "mc",
+  "tema": "Gobierno",
+  "ref": "compartir-descubrir-y-gobernar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/3-share-discover-govern",
+  "q": "Necesitas añadir al Space las credenciales de acceso de un entorno de pruebas para que Copilot las use en sus respuestas. ¿Qué haces?",
+  "o": [
+   "Pegarlas en una nota de texto libre",
+   "No incluirlas: no se pegan datos sensibles en notas; enlaza archivos versionados con sus permisos",
+   "Subirlas como imagen",
+   "Ponerlas en la descripción"
+  ],
+  "a": 1,
+  "e": "Learn insiste en no pegar datos sensibles y en eliminar material confidencial."
+ },
+ {
+  "t": "multi",
+  "tema": "Gobierno",
+  "ref": "compartir-descubrir-y-gobernar",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/3-share-discover-govern",
+  "q": "¿Qué prácticas de gobierno recomienda Learn para un Space de equipo? (Elige tres)",
+  "o": [
+   "Asignar un responsable de mantenerlo",
+   "Incluir 1–3 ejemplos canónicos de buena respuesta",
+   "Revisarlo periódicamente (validar enlaces, probar prompts, podar fuentes)",
+   "Dar acceso de administrador a todos los usuarios"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "También recomienda una nota \"How to use this Space\" al inicio de las instrucciones."
+ },
+ {
+  "t": "match",
+  "tema": "Elegir función",
+  "ref": "spaces-frente-a-otras-funciones",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces",
+  "q": "Empareja cada necesidad con la función adecuada.",
+  "p": [
+   [
+    "Contexto curado y compartible para onboarding",
+    "Copilot Spaces"
+   ],
+   [
+    "Reglas que se aplican siempre en el repo",
+    "Custom instructions"
+   ],
+   [
+    "Tarea reutilizable a demanda en el chat",
+    "Prompt file"
+   ],
+   [
+    "Crear una app desde lenguaje natural",
+    "GitHub Spark"
+   ]
+  ],
+  "e": "Distinguir estas cuatro funciones es una pregunta muy frecuente."
+ },
+ {
+  "t": "mc",
+  "tema": "Buenas prácticas",
+  "ref": "buenas-practicas-que-hacer-y-que-no",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/6-working-guide-space",
+  "q": "Las respuestas de tu Space se desvían del estilo que quieres. ¿Cuál es la primera medida recomendada?",
+  "o": [
+   "Crear un Space nuevo desde cero",
+   "Ajustar las instrucciones, añadir 1–3 ejemplos buenos y eliminar fuentes ruidosas",
+   "Cambiar el propietario del Space",
+   "Mencionar @copilot"
+  ],
+  "a": 1,
+  "e": "Además, el orden de las fuentes influye: pon primero las más importantes."
+ },
+ {
+  "t": "fill",
+  "tema": "Crear",
+  "ref": "crear-un-space",
+  "url": "https://learn.microsoft.com/training/modules/introduction-copilot-spaces/2-create-first-space",
+  "q": "Completa la URL para crear un Space: https://github.com/______",
+  "a": [
+   "copilot/spaces"
+  ],
+  "e": "Desde github.com/copilot/spaces pulsas Create space."
+ },
+ {
+  "t": "mc",
+  "tema": "Uso en el IDE",
+  "ref": "spaces-en-el-ide",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces",
+  "q": "¿Cómo usas un Copilot Space desde VS Code?",
+  "o": [
+   "No es posible",
+   "A través del GitHub MCP Server",
+   "Copiando su contenido en un prompt file",
+   "Con la extensión Spark"
+  ],
+  "a": 1,
+  "e": "El GitHub MCP Server expone los Spaces a los agentes del IDE."
+ },
+ {
+  "t": "mc",
+  "tema": "Acceso",
+  "ref": "crear-un-space",
+  "url": "https://docs.github.com/en/copilot/concepts/spaces",
+  "q": "¿Quién puede crear y usar Copilot Spaces?",
+  "o": [
+   "Solo usuarios de Copilot Enterprise",
+   "Cualquiera con una licencia de Copilot, incluido Copilot Free",
+   "Solo propietarios de organización",
+   "Solo usuarios de Business y Enterprise"
+  ],
+  "a": 1,
+  "e": "Docs: Spaces están disponibles para cualquiera con licencia de Copilot, incluido Free. Las knowledge bases sí eran solo de Enterprise."
+ },
+ {
+  "t": "mc",
+  "tema": "Acceso",
+  "ref": "spaces-en-el-ide",
+  "url": "https://docs.github.com/en/copilot/concepts/spaces",
+  "q": "¿Cómo usas un Space desde Copilot Chat en tu IDE?",
+  "o": [
+   "Con la extensión \"Copilot Spaces\" del marketplace",
+   "A través del servidor MCP de GitHub",
+   "Copiando el contenido del Space en un archivo de instrucciones",
+   "No se puede: solo existe en github.com"
+  ],
+  "a": 1,
+  "e": "Los Spaces se usan en el IDE a través del GitHub MCP server."
+ }
 ]

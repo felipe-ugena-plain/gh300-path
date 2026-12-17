@@ -1,14 +1,229 @@
 [
-  {"t":"match","tema":"SDLC","ref":"copilot-en-cada-etapa-del-sdlc","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle","q":"Empareja cada actividad con su etapa del SDLC según Learn.","p":[["Convertir historias de usuario en clases iniciales","Requirement analysis"],["Generar datos de prueba y casos límite","Testing & QA"],["Generar configuraciones por entorno","Deployment"],["Explicar código legacy y proponer equivalentes modernos","Maintenance & support"]],"e":"Design & development es donde Learn dice que Copilot \"truly shines\"."},
-  {"t":"mc","tema":"SDLC","ref":"copilot-en-cada-etapa-del-sdlc","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle","q":"Un jefe de proyecto propone usar Copilot para recoger los requisitos con el cliente. ¿Qué dice Learn?","o":["Es su punto fuerte","Copilot no recoge requisitos, pero ayuda a convertirlos en código inicial: prototipos, clases y diseño de APIs","Solo con Copilot Enterprise","Solo en GitHub.com"],"a":1,"e":"En deployment pasa algo parecido: no interviene directamente, pero ayuda con configuraciones y scripts."},
-  {"t":"mc","tema":"Productividad","ref":"donde-gana-productividad","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity","q":"Entras en un proyecto en Go sin conocer el lenguaje. ¿Qué uso de Copilot muestra Learn?","o":["Reescribirlo en otro lenguaje","Generar código y usar la opción \"Explain this\" del menú contextual para entenderlo","Desactivar Copilot hasta aprender Go","Buscar en Stack Overflow"],"a":1,"e":"Acelerar el aprendizaje de lenguajes y frameworks nuevos es uno de los casos de uso del módulo."},
-  {"t":"multi","tema":"Productividad","ref":"donde-gana-productividad","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity","q":"¿Qué tareas incluye Learn en \"automatizar lo aburrido\"? (Elige tres)","o":["Generar boilerplate (APIs REST, clases)","Crear datos de prueba","Traducir código entre lenguajes","Decidir la arquitectura del sistema"],"a":[0,1,2],"e":"Las decisiones de arquitectura de alto nivel son una limitación de Copilot."},
-  {"t":"mc","tema":"Limitaciones","ref":"limitaciones","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact","q":"Tu equipo adopta un framework publicado hace dos meses y Copilot sugiere APIs incorrectas. ¿Qué limitación de Learn explica esto?","o":["Content exclusions","Dependencia del lenguaje, el framework y los datos de entrenamiento: menos precisión en tecnologías nicho o muy nuevas","Falta de licencia","Rate limiting"],"a":1,"e":"Mitigación: dar contexto (documentación, ejemplos, instructions) y verificar."},
-  {"t":"mc","tema":"Medir impacto","ref":"medir-el-impacto","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact","q":"En la fase de evaluación de Copilot, ¿qué métricas propone Learn?","o":["Número de commits por día","Average Daily Active Users, Total Acceptance Rate y Lines of Code Accepted","Tamaño del repositorio","Número de issues cerrados"],"a":1,"e":"Se obtienen con la API de métricas de uso de Copilot."},
-  {"t":"order","tema":"Medir impacto","ref":"medir-el-impacto","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact","q":"Ordena las fases del marco de medición de Learn.","o":["Evaluation","Adoption","Optimization","Sustained efficiency"],"e":"Del piloto al seguimiento continuo."},
-  {"t":"mc","tema":"Medir impacto","ref":"medir-el-impacto","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact","q":"¿Con qué frecuencia recomienda Learn la versión larga de la GitHub Copilot Developer Survey?","o":["Cada semana","Cada dos semanas","No más de una vez cada cuatro semanas, idealmente al final de las fases de evaluación y adopción","Una vez al año"],"a":2,"e":"La versión corta puede hacerse cada dos semanas. Las respuestas deben ser anónimas."},
-  {"t":"mc","tema":"Coste","ref":"consumo-orientativo-de-premium-requests-pru-segun-learn","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity","q":"Según las cifras orientativas de Learn, ¿qué consume más premium requests?","o":["Boilerplate simple","Scaffolding de un proyecto completo con varios archivos","Una sugerencia inline","Un handoff entre agentes"],"a":1,"e":"Scaffolding completo: 3–5. Boilerplate simple: 1–2. Handoff: ~1."},
-  {"t":"mc","tema":"Productividad","ref":"donde-gana-productividad","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity","q":"¿Cuáles son los cuatro roles del patrón de flujo orquestado multiagente que describe Learn?","o":["Plan, Build, Deploy, Monitor","Draft, Review, Documentation y Test agent","Ask, Edit, Agent, Plan","Frontend, Backend, DB, Ops"],"a":1,"e":"Un agente genera, otro revisa, otro documenta y otro crea los tests."},
-  {"t":"tf","tema":"Limitaciones","ref":"limitaciones","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact","q":"Según Learn, Copilot es especialmente fuerte en las decisiones de arquitectura de alto nivel.","a":false,"e":"Es justo una de sus limitaciones: no sustituye la creatividad humana ante problemas nuevos."},
-  {"t":"mc","tema":"Preferencias","ref":"adaptacion-a-las-preferencias-del-desarrollador","url":"https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/3-align-with-developer-preferences","q":"Un científico de datos pregunta en qué le ayuda Copilot. ¿Qué cita Learn?","o":["Nada, solo sirve para web","Funciones estadísticas, visualización (Matplotlib, Seaborn, Plotly), preprocesado y evaluación de modelos","Solo SQL","Entrenar modelos en la GPU de GitHub"],"a":1,"e":"El soporte a ciencia de datos es una de las preferencias que describe la unidad 3."}
+ {
+  "t": "match",
+  "tema": "SDLC",
+  "ref": "copilot-en-cada-etapa-del-sdlc",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle",
+  "q": "Empareja cada actividad con su etapa del SDLC según Learn.",
+  "p": [
+   [
+    "Convertir historias de usuario en clases iniciales",
+    "Requirement analysis"
+   ],
+   [
+    "Generar datos de prueba y casos límite",
+    "Testing & QA"
+   ],
+   [
+    "Generar configuraciones por entorno",
+    "Deployment"
+   ],
+   [
+    "Explicar código legacy y proponer equivalentes modernos",
+    "Maintenance & support"
+   ]
+  ],
+  "e": "Design & development es donde Learn dice que Copilot \"truly shines\"."
+ },
+ {
+  "t": "mc",
+  "tema": "SDLC",
+  "ref": "copilot-en-cada-etapa-del-sdlc",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/4-ai-software-development-lifecycle",
+  "q": "Un jefe de proyecto propone usar Copilot para recoger los requisitos con el cliente. ¿Qué dice Learn?",
+  "o": [
+   "Es su punto fuerte",
+   "Copilot no recoge requisitos, pero ayuda a convertirlos en código inicial: prototipos, clases y diseño de APIs",
+   "Solo con Copilot Enterprise",
+   "Solo en GitHub.com"
+  ],
+  "a": 1,
+  "e": "En deployment pasa algo parecido: no interviene directamente, pero ayuda con configuraciones y scripts."
+ },
+ {
+  "t": "mc",
+  "tema": "Productividad",
+  "ref": "donde-gana-productividad",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity",
+  "q": "Entras en un proyecto en Go sin conocer el lenguaje. ¿Qué uso de Copilot muestra Learn?",
+  "o": [
+   "Reescribirlo en otro lenguaje",
+   "Generar código y usar la opción \"Explain this\" del menú contextual para entenderlo",
+   "Desactivar Copilot hasta aprender Go",
+   "Buscar en Stack Overflow"
+  ],
+  "a": 1,
+  "e": "Acelerar el aprendizaje de lenguajes y frameworks nuevos es uno de los casos de uso del módulo."
+ },
+ {
+  "t": "multi",
+  "tema": "Productividad",
+  "ref": "donde-gana-productividad",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity",
+  "q": "¿Qué tareas incluye Learn en \"automatizar lo aburrido\"? (Elige tres)",
+  "o": [
+   "Generar boilerplate (APIs REST, clases)",
+   "Crear datos de prueba",
+   "Traducir código entre lenguajes",
+   "Decidir la arquitectura del sistema"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "Las decisiones de arquitectura de alto nivel son una limitación de Copilot."
+ },
+ {
+  "t": "mc",
+  "tema": "Limitaciones",
+  "ref": "limitaciones",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact",
+  "q": "Tu equipo adopta un framework publicado hace dos meses y Copilot sugiere APIs incorrectas. ¿Qué limitación de Learn explica esto?",
+  "o": [
+   "Content exclusions",
+   "Dependencia del lenguaje, el framework y los datos de entrenamiento: menos precisión en tecnologías nicho o muy nuevas",
+   "Falta de licencia",
+   "Rate limiting"
+  ],
+  "a": 1,
+  "e": "Mitigación: dar contexto (documentación, ejemplos, instructions) y verificar."
+ },
+ {
+  "t": "mc",
+  "tema": "Medir impacto",
+  "ref": "medir-el-impacto",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact",
+  "q": "En la fase de evaluación de Copilot, ¿qué métricas propone Learn?",
+  "o": [
+   "Número de commits por día",
+   "Average Daily Active Users, Total Acceptance Rate y Lines of Code Accepted",
+   "Tamaño del repositorio",
+   "Número de issues cerrados"
+  ],
+  "a": 1,
+  "e": "Se obtienen con la API de métricas de uso de Copilot."
+ },
+ {
+  "t": "order",
+  "tema": "Medir impacto",
+  "ref": "medir-el-impacto",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact",
+  "q": "Ordena las fases del marco de medición de Learn.",
+  "o": [
+   "Evaluation",
+   "Adoption",
+   "Optimization",
+   "Sustained efficiency"
+  ],
+  "e": "Del piloto al seguimiento continuo."
+ },
+ {
+  "t": "mc",
+  "tema": "Medir impacto",
+  "ref": "medir-el-impacto",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact",
+  "q": "¿Con qué frecuencia recomienda Learn la versión larga de la GitHub Copilot Developer Survey?",
+  "o": [
+   "Cada semana",
+   "Cada dos semanas",
+   "No más de una vez cada cuatro semanas, idealmente al final de las fases de evaluación y adopción",
+   "Una vez al año"
+  ],
+  "a": 2,
+  "e": "La versión corta puede hacerse cada dos semanas. Las respuestas deben ser anónimas."
+ },
+ {
+  "t": "mc",
+  "tema": "Coste",
+  "ref": "consumo-orientativo-de-premium-requests-pru-segun-learn",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity",
+  "q": "Según las cifras orientativas de Learn, ¿qué consume más premium requests?",
+  "o": [
+   "Boilerplate simple",
+   "Scaffolding de un proyecto completo con varios archivos",
+   "Una sugerencia inline",
+   "Un handoff entre agentes"
+  ],
+  "a": 1,
+  "e": "Scaffolding completo: 3–5. Boilerplate simple: 1–2. Handoff: ~1."
+ },
+ {
+  "t": "mc",
+  "tema": "Productividad",
+  "ref": "donde-gana-productividad",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/2-boost-developer-productivity",
+  "q": "¿Cuáles son los cuatro roles del patrón de flujo orquestado multiagente que describe Learn?",
+  "o": [
+   "Plan, Build, Deploy, Monitor",
+   "Draft, Review, Documentation y Test agent",
+   "Ask, Edit, Agent, Plan",
+   "Frontend, Backend, DB, Ops"
+  ],
+  "a": 1,
+  "e": "Un agente genera, otro revisa, otro documenta y otro crea los tests."
+ },
+ {
+  "t": "tf",
+  "tema": "Limitaciones",
+  "ref": "limitaciones",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/5-understand-limitations-measure-impact",
+  "q": "Según Learn, Copilot es especialmente fuerte en las decisiones de arquitectura de alto nivel.",
+  "a": false,
+  "e": "Es justo una de sus limitaciones: no sustituye la creatividad humana ante problemas nuevos."
+ },
+ {
+  "t": "mc",
+  "tema": "Preferencias",
+  "ref": "adaptacion-a-las-preferencias-del-desarrollador",
+  "url": "https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/3-align-with-developer-preferences",
+  "q": "Un científico de datos pregunta en qué le ayuda Copilot. ¿Qué cita Learn?",
+  "o": [
+   "Nada, solo sirve para web",
+   "Funciones estadísticas, visualización (Matplotlib, Seaborn, Plotly), preprocesado y evaluación de modelos",
+   "Solo SQL",
+   "Entrenar modelos en la GPU de GitHub"
+  ],
+  "a": 1,
+  "e": "El soporte a ciencia de datos es una de las preferencias que describe la unidad 3."
+ },
+ {
+  "t": "mc",
+  "tema": "Métricas",
+  "ref": "metricas-de-uso-de-copilot-github-docs",
+  "url": "https://docs.github.com/en/copilot/concepts/copilot-usage-metrics/copilot-metrics",
+  "q": "Un admin quiere saber a cuántas personas tiene asignada una licencia de Copilot. ¿Dónde lo mira?",
+  "o": [
+   "En el dashboard de usage metrics",
+   "En la API de gestión de usuarios de Copilot",
+   "En la tasa de aceptación",
+   "En repository insights"
+  ],
+  "a": 1,
+  "e": "Docs: las métricas de uso no incluyen la asignación de licencias; para eso está la API de gestión de usuarios."
+ },
+ {
+  "t": "mc",
+  "tema": "Métricas",
+  "ref": "metricas-de-uso-de-copilot-github-docs",
+  "url": "https://docs.github.com/en/copilot/concepts/copilot-usage-metrics/copilot-metrics",
+  "q": "Para obtener el total de la enterprise, un admin suma las métricas de sus tres organizaciones. ¿Qué problema hay?",
+  "o": [
+   "Ninguno",
+   "Los usuarios pueden estar en varias organizaciones, así que se cuentan dos veces",
+   "Las métricas de organización están en otra unidad",
+   "Solo se puede consultar una organización al mes"
+  ],
+  "a": 1,
+  "e": "Docs: no sumes las métricas de organización para la enterprise; usa las métricas a nivel enterprise."
+ },
+ {
+  "t": "tf",
+  "tema": "Métricas",
+  "ref": "metricas-de-uso-de-copilot-github-docs",
+  "url": "https://docs.github.com/en/copilot/concepts/copilot-usage-metrics/copilot-metrics",
+  "q": "Si los equipos con más uso de Copilot hacen merge de PR más rápido, las métricas demuestran que Copilot es la causa.",
+  "a": false,
+  "e": "Docs: las comparaciones muestran asociación, no causalidad."
+ }
 ]

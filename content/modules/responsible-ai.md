@@ -90,6 +90,18 @@ Learn no da ejemplos específicos de Copilot; el examen sí los pide. Estas corr
 - **Feedback:** pulgar abajo en la respuesta o foro de la comunidad.
 - **Mantenerse al día:** el servicio y sus riesgos cambian.
 
+## Casos prácticos de uso responsable
+
+> Fuente: [GitHub Docs: uso responsable](https://docs.github.com/en/copilot/responsible-use)
+
+- **Copilot propone registrar el token JWT completo para depurar:**
+  - rechaza o modifica la sugerencia;
+  - registra solo identificadores no sensibles;
+  - revisa con seguridad. **Privacy and security**.
+- **Datos personales reales en fixtures o tests generados:** sustitúyelos por **datos sintéticos**.
+- **Explicar los límites a personas no técnicas:** Copilot **acelera**, pero **puede equivocarse**. Todo pasa por **revisión y tests**, y las **personas siguen siendo responsables**.
+- **Los filtros de contenido** buscan lenguaje dañino (odio, contenido sexual...). **No corrigen errores lógicos ni de estilo.**
+
 ## Trampas típicas del examen
 
 - Las tres mitigaciones de Learn: **gobierno, transparencia y supervisión humana**.

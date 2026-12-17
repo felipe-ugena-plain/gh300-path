@@ -239,6 +239,50 @@ Si ves errores repetidos, mejora **`.github/copilot-instructions.md`**: cómo co
 
 Con el pulgar abajo bajo una respuesta del agente, o en el foro de la comunidad.
 
+## Qué tareas no delegar (GitHub Docs)
+
+> Fuente: [Docs: Get the best results from Copilot cloud agent](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results)
+
+**Encajan bien** (empieza por las más simples):
+
+- bugs;
+- cambios de interfaz;
+- cobertura de tests;
+- documentación;
+- **accesibilidad**;
+- deuda técnica.
+
+**Hazlas tú:**
+
+- **Complejas o amplias:**
+  - refactorizaciones entre repos;
+  - código legacy o dependencias que hay que entender a fondo;
+  - conocimiento profundo del dominio;
+  - mucha lógica de negocio;
+  - cambios grandes de consistencia de diseño.
+- **Sensibles o críticas:**
+  - incidentes de producción;
+  - seguridad;
+  - **PII**;
+  - autenticación;
+  - respuesta a incidentes.
+- **Ambiguas:** requisitos poco claros, trabajo abierto o que necesita exploración.
+- **De aprendizaje:** cuando quieres entender el problema a fondo tú mismo.
+
+## Iterar e instrucciones (GitHub Docs)
+
+> Fuente: [Docs: Get the best results from Copilot cloud agent](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results)
+
+- **Rutas en el issue:** son **opcionales**, porque el agente tiene búsqueda semántica de código. El issue es su prompt.
+- **Feedback en lote:** agrupa varios comentarios con **"Start a review"** en lugar de comentarios sueltos. Solo actúa ante usuarios con escritura.
+- **Mantenimiento del PR:** puede **resolver conflictos de merge** y mantiene actualizados el título y la descripción.
+- **Instrucciones que lee:**
+  - `.github/copilot-instructions.md`;
+  - `.github/instructions/**/*.instructions.md`;
+  - `**/AGENTS.md`, `/CLAUDE.md` y `/GEMINI.md`.
+  - Las **del repositorio tienen prioridad sobre las de la organización**.
+- **Custom agents** ("agent profiles" en Markdown): **heredan las tools MCP del repo** por defecto, pero se pueden **restringir**.
+
 ## Trampas típicas del examen
 
 - **Content exclusions no aplica** al cloud agent, y la policy de código público tampoco.

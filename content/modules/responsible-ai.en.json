@@ -1,15 +1,162 @@
 [
- {"q":"Match each principle to its literal definition in Learn.","p":[["Fairness","AI systems should treat all people fairly"],["Inclusiveness","AI systems should empower everyone and engage people"],["Transparency","AI systems should be understandable"],["Accountability","People should be accountable for AI systems"]],"e":"The remaining two are Reliability and safety (perform reliably and safely) and Privacy and security (be secure and respect privacy)."},
- {"q":"What is the definition of Responsible AI given in Learn?","o":["A set of laws regulating AI","An approach to developing, assessing and deploying AI systems in a safe, trustworthy and ethical way","A mandatory certification to use Copilot","A filter that blocks toxic content"],"e":"\"An approach to developing, assessing, and deploying AI systems in a safe, trustworthy, and ethical way.\""},
- {"q":"Which AI risk mitigation strategies does Learn propose? (Choose three)","o":["Robust governance frameworks","Transparency in AI processes","Human oversight","Always using the largest available model"],"e":"Governance, transparency and human oversight."},
- {"q":"A loan approval model built with Copilot's help rejects more applications from one postal code, for applicants with equivalent financial profiles. Which principle is violated, and which technique does Learn mention?","o":["Transparency; add logs","Fairness; test with balanced demographic samples and monitor performance across user segments","Inclusiveness; translate the interface","Reliability; add retries"],"e":"Fairness means avoiding differential impacts on similarly situated groups."},
- {"q":"An internal AI tool only works with a fast connection and in English, leaving out a rural office. Which principle is at stake?","o":["Fairness","Inclusiveness","Accountability","Privacy and security"],"e":"Learn lists local languages and dialects and working with limited connectivity under Inclusiveness."},
- {"q":"Your team encrypts an AI system's data in transit and at rest, collects only what is necessary, and pseudonymizes it. Which principle does this apply?","o":["Transparency","Privacy and security","Reliability and safety","Inclusiveness"],"e":"Minimizing, anonymizing and encrypting are Privacy and security practices according to Learn."},
- {"q":"An auditor asks to be able to reconstruct why an AI system made a decision. You add logging, reports and model documentation. Which principle does this strengthen?","o":["Transparency","Fairness","Inclusiveness","Reliability and safety"],"e":"Transparency includes explaining the system and making it auditable."},
- {"q":"A serious bug reaches production in code suggested by Copilot. Who is responsible according to the Accountability principle?","o":["GitHub, for suggesting the code","The model provider","The people and organization who accepted, reviewed and deployed it","Nobody; it was an automatic suggestion"],"e":"\"People should be accountable for AI systems.\""},
- {"q":"According to Learn, \"minimizing unintended physical, emotional and financial harm\" is part of...","o":["Fairness","Reliability and safety","Accountability","Inclusiveness"],"e":"Safety means minimizing unintended harm. Reliability means consistent behavior."},
- {"q":"Which Copilot features support the Transparency and Privacy and security principles? (Choose two)","o":["Code referencing, which shows matching public code and its license","Content exclusions, which prevent sensitive files from being used as context","The IDE's dark theme","Single-line autocomplete"],"e":"Code referencing → Transparency. Content exclusions → Privacy and security."},
- {"q":"Copilot generates a syntactically correct endpoint. Before merging, which responsible practice is missing if you have only checked that it compiles?","o":["None","Review security (secrets, injection), and run tests, vulnerability scans and IP scans","Ask Copilot to approve it","Switch models"],"e":"Code can be syntactically correct and still insecure."},
- {"q":"Copilot's quality may be lower for uncommon languages or code structures, and its primary supported language is English.","e":"This is a documented limitation: quality depends on how well the language is represented."},
- {"q":"According to Learn, which risk is directly associated with a system making decisions that are difficult to interpret?","o":["Higher compute cost","Lack of transparency and accountability","Worse mobile performance","License incompatibility"],"e":"That's why transparency is both a principle and a mitigation strategy."}
+ {
+  "q": "Match each principle to its literal definition in Learn.",
+  "p": [
+   [
+    "Fairness",
+    "AI systems should treat all people fairly"
+   ],
+   [
+    "Inclusiveness",
+    "AI systems should empower everyone and engage people"
+   ],
+   [
+    "Transparency",
+    "AI systems should be understandable"
+   ],
+   [
+    "Accountability",
+    "People should be accountable for AI systems"
+   ]
+  ],
+  "e": "The remaining two are Reliability and safety (perform reliably and safely) and Privacy and security (be secure and respect privacy)."
+ },
+ {
+  "q": "What is the definition of Responsible AI given in Learn?",
+  "o": [
+   "A set of laws regulating AI",
+   "An approach to developing, assessing and deploying AI systems in a safe, trustworthy and ethical way",
+   "A mandatory certification to use Copilot",
+   "A filter that blocks toxic content"
+  ],
+  "e": "\"An approach to developing, assessing, and deploying AI systems in a safe, trustworthy, and ethical way.\""
+ },
+ {
+  "q": "Which AI risk mitigation strategies does Learn propose? (Choose three)",
+  "o": [
+   "Robust governance frameworks",
+   "Transparency in AI processes",
+   "Human oversight",
+   "Always using the largest available model"
+  ],
+  "e": "Governance, transparency and human oversight."
+ },
+ {
+  "q": "A loan approval model built with Copilot's help rejects more applications from one postal code, for applicants with equivalent financial profiles. Which principle is violated, and which technique does Learn mention?",
+  "o": [
+   "Transparency; add logs",
+   "Fairness; test with balanced demographic samples and monitor performance across user segments",
+   "Inclusiveness; translate the interface",
+   "Reliability; add retries"
+  ],
+  "e": "Fairness means avoiding differential impacts on similarly situated groups."
+ },
+ {
+  "q": "An internal AI tool only works with a fast connection and in English, leaving out a rural office. Which principle is at stake?",
+  "o": [
+   "Fairness",
+   "Inclusiveness",
+   "Accountability",
+   "Privacy and security"
+  ],
+  "e": "Learn lists local languages and dialects and working with limited connectivity under Inclusiveness."
+ },
+ {
+  "q": "Your team encrypts an AI system's data in transit and at rest, collects only what is necessary, and pseudonymizes it. Which principle does this apply?",
+  "o": [
+   "Transparency",
+   "Privacy and security",
+   "Reliability and safety",
+   "Inclusiveness"
+  ],
+  "e": "Minimizing, anonymizing and encrypting are Privacy and security practices according to Learn."
+ },
+ {
+  "q": "An auditor asks to be able to reconstruct why an AI system made a decision. You add logging, reports and model documentation. Which principle does this strengthen?",
+  "o": [
+   "Transparency",
+   "Fairness",
+   "Inclusiveness",
+   "Reliability and safety"
+  ],
+  "e": "Transparency includes explaining the system and making it auditable."
+ },
+ {
+  "q": "A serious bug reaches production in code suggested by Copilot. Who is responsible according to the Accountability principle?",
+  "o": [
+   "GitHub, for suggesting the code",
+   "The model provider",
+   "The people and organization who accepted, reviewed and deployed it",
+   "Nobody; it was an automatic suggestion"
+  ],
+  "e": "\"People should be accountable for AI systems.\""
+ },
+ {
+  "q": "According to Learn, \"minimizing unintended physical, emotional and financial harm\" is part of...",
+  "o": [
+   "Fairness",
+   "Reliability and safety",
+   "Accountability",
+   "Inclusiveness"
+  ],
+  "e": "Safety means minimizing unintended harm. Reliability means consistent behavior."
+ },
+ {
+  "q": "Which Copilot features support the Transparency and Privacy and security principles? (Choose two)",
+  "o": [
+   "Code referencing, which shows matching public code and its license",
+   "Content exclusions, which prevent sensitive files from being used as context",
+   "The IDE's dark theme",
+   "Single-line autocomplete"
+  ],
+  "e": "Code referencing → Transparency. Content exclusions → Privacy and security."
+ },
+ {
+  "q": "Copilot generates a syntactically correct endpoint. Before merging, which responsible practice is missing if you have only checked that it compiles?",
+  "o": [
+   "None",
+   "Review security (secrets, injection), and run tests, vulnerability scans and IP scans",
+   "Ask Copilot to approve it",
+   "Switch models"
+  ],
+  "e": "Code can be syntactically correct and still insecure."
+ },
+ {
+  "q": "Copilot's quality may be lower for uncommon languages or code structures, and its primary supported language is English.",
+  "e": "This is a documented limitation: quality depends on how well the language is represented."
+ },
+ {
+  "q": "According to Learn, which risk is directly associated with a system making decisions that are difficult to interpret?",
+  "o": [
+   "Higher compute cost",
+   "Lack of transparency and accountability",
+   "Worse mobile performance",
+   "License incompatibility"
+  ],
+  "e": "That's why transparency is both a principle and a mitigation strategy."
+ },
+ {
+  "q": "Copilot suggests adding `logger.info(f\"token={jwt}\")` to debug a login failure. What do you do?",
+  "o": [
+   "Accept it: it's only for debugging",
+   "Reject or change it to log only non-sensitive data (request id, status)",
+   "Accept it if the repo is private",
+   "Accept it and delete the logs next week"
+  ],
+  "e": "Logging tokens exposes credentials. Reviewing and adjusting suggestions is part of the privacy and security principle."
+ },
+ {
+  "q": "A product manager asks whether Copilot's code \"comes already tested\". What is a responsible answer?",
+  "o": [
+   "Yes, Copilot validates its code",
+   "Copilot speeds up work but can be wrong: everything goes through review and tests, and people remain accountable",
+   "Only with the Enterprise plan",
+   "Yes, if Agent mode is used"
+  ],
+  "e": "Communicating limitations clearly is part of transparency and accountability."
+ },
+ {
+  "q": "Copilot's content filters detect and fix logic errors in suggested code.",
+  "e": "Filters target harmful or offensive content. Code correctness is your responsibility (review and tests)."
+ }
 ]

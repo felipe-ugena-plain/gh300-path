@@ -1,14 +1,251 @@
 [
-  {"t":"match","tema":"4 S","ref":"las-4-s","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Empareja cada S con la acción que la aplica.","p":[["Single","Pedir una sola tarea por prompt"],["Specific","Indicar tipos, reglas y restricciones explícitas"],["Short","Quitar palabras sobrantes sin perder detalle"],["Surround","Nombre de archivo descriptivo y archivos relacionados abiertos"]],"e":"Son los cuatro principios del módulo."},
-  {"t":"mc","tema":"Técnicas","ref":"zero-shot-one-shot-y-few-shot","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Le das a Copilot una función de conversión de temperatura ya escrita con vuestras convenciones y le pides una similar para distancias. ¿Qué técnica es?","o":["Zero-shot","One-shot","Few-shot","Role prompting"],"a":1,"e":"Un único ejemplo para mantener la consistencia = one-shot."},
-  {"t":"mc","tema":"Técnicas","ref":"zero-shot-one-shot-y-few-shot","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Necesitas una función con varios escenarios y casos límite (por ejemplo, un saludo distinto según la hora y el idioma). ¿Qué técnica recomienda Learn?","o":["Zero-shot","One-shot","Few-shot","Ninguna"],"a":2,"e":"Few-shot equilibra la imprevisibilidad de zero-shot con más precisión en implementaciones complejas."},
-  {"t":"mc","tema":"Buenas prácticas","ref":"buenas-practicas","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"La primera sugerencia a partir de tu comentario no está lista para producción. ¿Qué recomienda Learn (\"assert and iterate\")?","o":["Empezar un archivo nuevo","Borrar la sugerencia, añadir detalles y ejemplos al comentario y volver a pedir","Aceptarla y corregirla en la revisión","Cambiar de IDE"],"a":1,"e":"Iterar refinando el prompt en lugar de empezar de cero."},
-  {"t":"mc","tema":"Historial","ref":"encadenar-prompts-y-gestionar-el-historial","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Llevas 40 mensajes construyendo un módulo de autenticación y quieres añadir rate limiting sin arrastrar todo el historial. ¿Qué estrategia propone Learn?","o":["Pegar de nuevo todo el código","Resumir el contexto: \"Based on our previous discussion about user authentication, now add rate limiting…\"","Seguir en el mismo hilo sin más","Cambiar a inline suggestions"],"a":1,"e":"Las conversaciones largas son menos eficientes y cuestan más; resumir o reiniciar con contexto enfocado."},
-  {"t":"multi","tema":"Historial","ref":"encadenar-prompts-y-gestionar-el-historial","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"¿Qué estrategias de gestión del historial del chat cita Learn? (Elige tres)","o":["Resumir el contexto cuando la conversación es larga","Reiniciar y dar contexto enfocado para una funcionalidad nueva","Usar referencias concisas al trabajo previo","Repetir siempre la implementación completa en cada mensaje"],"a":[0,1,2],"e":"Repetir implementaciones completas es justo lo que hay que evitar."},
-  {"t":"mc","tema":"Role prompting","ref":"role-prompting","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"\"Act as a cybersecurity expert. Create a password validation function that follows OWASP guidelines.\" ¿Qué técnica es y qué consigue?","o":["Few-shot; más ejemplos","Role prompting; código más específico a la primera, con buenas prácticas de seguridad","Zero-shot; respuestas más cortas","Chain prompting; menos tokens"],"a":1,"e":"Learn da ejemplos de roles de seguridad, rendimiento y testing."},
-  {"t":"mc","tema":"4 S","ref":"las-4-s","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Las sugerencias de Copilot en `utils.js` no tienen nada que ver con el proyecto. Tienes abiertos 15 archivos de otro servicio. ¿Qué S estás descuidando?","o":["Single","Specific","Short","Surround"],"a":3,"e":"Surround: nombres descriptivos y archivos relacionados abiertos (y cerrar los que no lo están)."},
-  {"t":"mc","tema":"Buenas prácticas","ref":"buenas-practicas","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"¿Cuál de estos prompts aplica mejor Single y Specific?","o":["\"Haz algo con la lista\"","\"Write a Python function to filter and return even numbers from a given list.\"","\"Escribe todo el backend\"","\"Optimiza\""],"a":1,"e":"Una tarea concreta, con lenguaje, entrada y salida definidas."},
-  {"t":"mc","tema":"Tipos de prompt","ref":"tipos-de-prompt-en-copilot-chat","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data","q":"\"Here's a part of my code, can you suggest improvements?\" es un ejemplo de...","o":["Direct question","Open-ended query","Contextual prompt","Code-related request"],"a":2,"e":"Los prompts contextuales aportan código o situación concretos."},
-  {"t":"mc","tema":"Buenas prácticas","ref":"buenas-practicas","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Tu equipo genera muchos tests con la misma estructura. ¿Qué práctica de Learn ayuda más a obtener buenas primeras sugerencias?","o":["Prompts más vagos","Proporcionar ejemplos (por ejemplo, una plantilla de test) para que reconozca el patrón","Abrir el máximo de pestañas posible","Desactivar las sugerencias inline"],"a":1,"e":"Los ejemplos son especialmente útiles en boilerplate, plantillas de tests y código repetitivo."},
-  {"t":"tf","tema":"Historial","ref":"encadenar-prompts-y-gestionar-el-historial","url":"https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices","q":"Según Learn, las conversaciones largas en Copilot Chat pueden consumir más AI credits.","a":true,"e":"El consumo depende del modelo y de los tokens: un historial más largo implica más tokens."}
+ {
+  "t": "match",
+  "tema": "4 S",
+  "ref": "las-4-s",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Empareja cada S con la acción que la aplica.",
+  "p": [
+   [
+    "Single",
+    "Pedir una sola tarea por prompt"
+   ],
+   [
+    "Specific",
+    "Indicar tipos, reglas y restricciones explícitas"
+   ],
+   [
+    "Short",
+    "Quitar palabras sobrantes sin perder detalle"
+   ],
+   [
+    "Surround",
+    "Nombre de archivo descriptivo y archivos relacionados abiertos"
+   ]
+  ],
+  "e": "Son los cuatro principios del módulo."
+ },
+ {
+  "t": "mc",
+  "tema": "Técnicas",
+  "ref": "zero-shot-one-shot-y-few-shot",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Le das a Copilot una función de conversión de temperatura ya escrita con vuestras convenciones y le pides una similar para distancias. ¿Qué técnica es?",
+  "o": [
+   "Zero-shot",
+   "One-shot",
+   "Few-shot",
+   "Role prompting"
+  ],
+  "a": 1,
+  "e": "Un único ejemplo para mantener la consistencia = one-shot."
+ },
+ {
+  "t": "mc",
+  "tema": "Técnicas",
+  "ref": "zero-shot-one-shot-y-few-shot",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Necesitas una función con varios escenarios y casos límite (por ejemplo, un saludo distinto según la hora y el idioma). ¿Qué técnica recomienda Learn?",
+  "o": [
+   "Zero-shot",
+   "One-shot",
+   "Few-shot",
+   "Ninguna"
+  ],
+  "a": 2,
+  "e": "Few-shot equilibra la imprevisibilidad de zero-shot con más precisión en implementaciones complejas."
+ },
+ {
+  "t": "mc",
+  "tema": "Buenas prácticas",
+  "ref": "buenas-practicas",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "La primera sugerencia a partir de tu comentario no está lista para producción. ¿Qué recomienda Learn (\"assert and iterate\")?",
+  "o": [
+   "Empezar un archivo nuevo",
+   "Borrar la sugerencia, añadir detalles y ejemplos al comentario y volver a pedir",
+   "Aceptarla y corregirla en la revisión",
+   "Cambiar de IDE"
+  ],
+  "a": 1,
+  "e": "Iterar refinando el prompt en lugar de empezar de cero."
+ },
+ {
+  "t": "mc",
+  "tema": "Historial",
+  "ref": "encadenar-prompts-y-gestionar-el-historial",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Llevas 40 mensajes construyendo un módulo de autenticación y quieres añadir rate limiting sin arrastrar todo el historial. ¿Qué estrategia propone Learn?",
+  "o": [
+   "Pegar de nuevo todo el código",
+   "Resumir el contexto: \"Based on our previous discussion about user authentication, now add rate limiting…\"",
+   "Seguir en el mismo hilo sin más",
+   "Cambiar a inline suggestions"
+  ],
+  "a": 1,
+  "e": "Las conversaciones largas son menos eficientes y cuestan más; resumir o reiniciar con contexto enfocado."
+ },
+ {
+  "t": "multi",
+  "tema": "Historial",
+  "ref": "encadenar-prompts-y-gestionar-el-historial",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "¿Qué estrategias de gestión del historial del chat cita Learn? (Elige tres)",
+  "o": [
+   "Resumir el contexto cuando la conversación es larga",
+   "Reiniciar y dar contexto enfocado para una funcionalidad nueva",
+   "Usar referencias concisas al trabajo previo",
+   "Repetir siempre la implementación completa en cada mensaje"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "Repetir implementaciones completas es justo lo que hay que evitar."
+ },
+ {
+  "t": "mc",
+  "tema": "Role prompting",
+  "ref": "role-prompting",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "\"Act as a cybersecurity expert. Create a password validation function that follows OWASP guidelines.\" ¿Qué técnica es y qué consigue?",
+  "o": [
+   "Few-shot; más ejemplos",
+   "Role prompting; código más específico a la primera, con buenas prácticas de seguridad",
+   "Zero-shot; respuestas más cortas",
+   "Chain prompting; menos tokens"
+  ],
+  "a": 1,
+  "e": "Learn da ejemplos de roles de seguridad, rendimiento y testing."
+ },
+ {
+  "t": "mc",
+  "tema": "4 S",
+  "ref": "las-4-s",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Las sugerencias de Copilot en `utils.js` no tienen nada que ver con el proyecto. Tienes abiertos 15 archivos de otro servicio. ¿Qué S estás descuidando?",
+  "o": [
+   "Single",
+   "Specific",
+   "Short",
+   "Surround"
+  ],
+  "a": 3,
+  "e": "Surround: nombres descriptivos y archivos relacionados abiertos (y cerrar los que no lo están)."
+ },
+ {
+  "t": "mc",
+  "tema": "Buenas prácticas",
+  "ref": "buenas-practicas",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "¿Cuál de estos prompts aplica mejor Single y Specific?",
+  "o": [
+   "\"Haz algo con la lista\"",
+   "\"Write a Python function to filter and return even numbers from a given list.\"",
+   "\"Escribe todo el backend\"",
+   "\"Optimiza\""
+  ],
+  "a": 1,
+  "e": "Una tarea concreta, con lenguaje, entrada y salida definidas."
+ },
+ {
+  "t": "mc",
+  "tema": "Tipos de prompt",
+  "ref": "tipos-de-prompt-en-copilot-chat",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data",
+  "q": "\"Here's a part of my code, can you suggest improvements?\" es un ejemplo de...",
+  "o": [
+   "Direct question",
+   "Open-ended query",
+   "Contextual prompt",
+   "Code-related request"
+  ],
+  "a": 2,
+  "e": "Los prompts contextuales aportan código o situación concretos."
+ },
+ {
+  "t": "mc",
+  "tema": "Buenas prácticas",
+  "ref": "buenas-practicas",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Tu equipo genera muchos tests con la misma estructura. ¿Qué práctica de Learn ayuda más a obtener buenas primeras sugerencias?",
+  "o": [
+   "Prompts más vagos",
+   "Proporcionar ejemplos (por ejemplo, una plantilla de test) para que reconozca el patrón",
+   "Abrir el máximo de pestañas posible",
+   "Desactivar las sugerencias inline"
+  ],
+  "a": 1,
+  "e": "Los ejemplos son especialmente útiles en boilerplate, plantillas de tests y código repetitivo."
+ },
+ {
+  "t": "tf",
+  "tema": "Historial",
+  "ref": "encadenar-prompts-y-gestionar-el-historial",
+  "url": "https://learn.microsoft.com/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+  "q": "Según Learn, las conversaciones largas en Copilot Chat pueden consumir más AI credits.",
+  "a": true,
+  "e": "El consumo depende del modelo y de los tokens: un historial más largo implica más tokens."
+ },
+ {
+  "t": "mc",
+  "tema": "Escenarios",
+  "ref": "prompts-para-casos-concretos",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering",
+  "q": "Copilot te sugiere un método que no existe en la versión de la librería que usas. ¿Qué cambio en el prompt ayuda más?",
+  "o": [
+   "Pedirlo en mayúsculas",
+   "Indicar la librería y su versión exacta, y pedir que use solo APIs documentadas",
+   "Pedir \"código más moderno\"",
+   "Repetir el mismo prompt varias veces"
+  ],
+  "a": 1,
+  "e": "Dar la versión exacta y limitar a APIs documentadas reduce las APIs inventadas. Aun así, verifica."
+ },
+ {
+  "t": "mc",
+  "tema": "Escenarios",
+  "ref": "prompts-para-casos-concretos",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering",
+  "q": "Un script de CI procesa la respuesta de Copilot y falla porque llega texto explicativo antes del JSON. ¿Qué prompt lo evita?",
+  "o": [
+   "\"Sé breve\"",
+   "\"Devuelve solo JSON válido con este esquema: {...}, sin texto adicional\"",
+   "\"Usa Markdown\"",
+   "\"Explica tu razonamiento paso a paso\""
+  ],
+  "a": 1,
+  "e": "Especificar el formato exacto de salida (y un ejemplo o esquema) es una técnica básica de prompt engineering."
+ },
+ {
+  "t": "mc",
+  "tema": "Escenarios",
+  "ref": "prompts-para-casos-concretos",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering",
+  "q": "Pides a Copilot \"mejora esta función\" y te devuelve cambios en todo el archivo, incluida la firma pública. ¿Cómo reformulas?",
+  "o": [
+   "\"Mejora todo el proyecto\"",
+   "Seleccionar la función y pedir un cambio concreto, indicando que no cambie la firma ni el comportamiento",
+   "Usar un modelo más grande",
+   "Borrar el resto del archivo antes"
+  ],
+  "a": 1,
+  "e": "Acota el contexto (#selection) y di qué debe mantenerse. Así evitas refactorizaciones demasiado amplias."
+ },
+ {
+  "t": "mc",
+  "tema": "Escenarios",
+  "ref": "prompts-para-casos-concretos",
+  "url": "https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering",
+  "q": "Necesitas una consulta SQL para un informe. ¿Qué prompt es más completo?",
+  "o": [
+   "\"Haz una consulta de ventas\"",
+   "\"En PostgreSQL, con las tablas orders(id, customer_id, total, created_at) y customers(id, country), devuelve el total por país en 2026 usando parámetros para las fechas\"",
+   "\"SQL rápido\"",
+   "\"Como siempre\""
+  ],
+  "a": 1,
+  "e": "Dialecto, esquema, objetivo y parámetros: contexto específico produce SQL correcto y seguro (sin concatenar valores)."
+ }
 ]

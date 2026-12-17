@@ -184,5 +184,58 @@
    "fixtestfailure"
   ],
   "e": "/fixTestFailure, opcionalmente con archivos o salida del terminal como contexto."
+ },
+ {
+  "t": "order",
+  "tema": "TDD",
+  "ref": "patrones-de-testing-con-copilot",
+  "url": "https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view",
+  "q": "Ordena un ciclo TDD con Copilot:",
+  "o": [
+   "Pedir un test que falle a partir del requisito",
+   "Revisar el test y ejecutarlo (rojo)",
+   "Pedir la implementación mínima para que pase (verde)",
+   "Refactorizar con los tests en verde"
+  ],
+  "e": "Red → green → refactor: el test primero, después el código mínimo y al final la limpieza."
+ },
+ {
+  "t": "mc",
+  "tema": "Tests inestables",
+  "ref": "patrones-de-testing-con-copilot",
+  "url": "https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/4-plan-automate-tests-using-agents",
+  "q": "Un test generado falla una de cada diez ejecuciones porque usa la fecha actual. ¿Qué es lo mejor?",
+  "o": [
+   "Configurar reintentos automáticos en CI",
+   "Desactivarlo",
+   "Hacerlo determinista inyectando un reloj fijo o simulado",
+   "Pedir a Copilot que genere más tests parecidos"
+  ],
+  "a": 2,
+  "e": "Un test inestable suele tener una fuente de no determinismo (reloj, aleatoriedad, orden, red). Elimínala en lugar de ocultar el fallo."
+ },
+ {
+  "t": "mc",
+  "tema": "Parametrizados",
+  "ref": "patrones-de-testing-con-copilot",
+  "url": "https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view",
+  "q": "Quieres que Copilot cubra 12 combinaciones de entrada de una función de validación sin 12 tests casi idénticos. ¿Qué prompt funciona mejor?",
+  "o": [
+   "\"Escribe muchos tests\"",
+   "\"Crea un test parametrizado con [Theory] e [InlineData] para estos casos: …\" y la tabla de casos",
+   "\"Aumenta la cobertura al 100%\"",
+   "\"/fix\""
+  ],
+  "a": 1,
+  "e": "Concreta el mecanismo del framework y da los casos esperados: así Copilot genera un test table-driven verificable."
+ },
+ {
+  "t": "tf",
+  "tema": "Cobertura",
+  "ref": "patrones-de-testing-con-copilot",
+  "url": "https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/4-plan-automate-tests-using-agents",
+  "q": "Un 95% de cobertura de líneas generado por Copilot garantiza que los tests detectan los errores de lógica.",
+  "a": false,
+  "e": "La cobertura mide qué líneas se ejecutan, no si las aserciones comprueban algo útil. Revisa qué se verifica."
  }
 ]

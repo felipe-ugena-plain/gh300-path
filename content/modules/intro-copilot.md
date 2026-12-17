@@ -91,6 +91,20 @@ Otras comprobaciones habituales (GitHub Docs):
 - que el **lenguaje no esté desactivado**;
 - el certificado del proxy corporativo.
 
+### Disponibilidad actual (GitHub Docs)
+
+> Fuente: [GitHub Docs: Plans for GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans)
+
+- **Copilot no está disponible para GitHub Enterprise Server (GHES)** por ahora.
+- **Todos los planes** incluyen **Copilot CLI** y la **Copilot app**. Copilot en la nube está en todos los planes, sujeto a las *policies*.
+- **Copilot Free:**
+  - solo **selección automática de modelo** (no eliges modelo);
+  - **2.000 completados** al mes;
+  - agentes limitados.
+- **Copilot Student:** gratis para estudiantes verificados, también con selección automática de modelo.
+- **Planes de pago con AI credits:** Pro, Pro+ y **Max** (individuales); **Business** y **Enterprise** (organizaciones, con un *pool* compartido).
+- **Enterprise** está pensado para empresas que usan **GitHub Enterprise Cloud**.
+
 ## Trampas típicas del examen
 
 - **Collect Diagnostics** → problemas de **red, proxy o firewall**.

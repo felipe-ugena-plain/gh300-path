@@ -1,15 +1,248 @@
 [
-  {"t":"match","tema":"Principios","ref":"los-seis-principios-de-microsoft-y-github","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Empareja cada principio con su definición literal en Learn.","p":[["Fairness","AI systems should treat all people fairly"],["Inclusiveness","AI systems should empower everyone and engage people"],["Transparency","AI systems should be understandable"],["Accountability","People should be accountable for AI systems"]],"e":"Faltan Reliability and safety (perform reliably and safely) y Privacy and security (be secure and respect privacy)."},
-  {"t":"mc","tema":"Definición","ref":"que-es-la-ia-responsable","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks","q":"¿Cuál es la definición de Responsible AI que da Learn?","o":["Un conjunto de leyes que regulan la IA","Un enfoque para desarrollar, evaluar y desplegar sistemas de IA de forma segura, fiable y ética","Una certificación obligatoria para usar Copilot","Un filtro que bloquea contenido tóxico"],"a":1,"e":"\"An approach to developing, assessing, and deploying AI systems in a safe, trustworthy, and ethical way.\""},
-  {"t":"multi","tema":"Mitigación","ref":"riesgos-y-mitigacion-segun-learn","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks","q":"¿Qué estrategias de mitigación de riesgos de la IA propone Learn? (Elige tres)","o":["Marcos de gobierno sólidos","Transparencia en los procesos de IA","Supervisión humana","Usar siempre el modelo más grande disponible"],"a":[0,1,2],"e":"Gobierno, transparencia y supervisión humana."},
-  {"t":"mc","tema":"Casos prácticos","ref":"como-aplicarlos-a-copilot","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Un modelo de concesión de préstamos generado con ayuda de Copilot rechaza más solicitudes de un código postal concreto, con perfiles financieros equivalentes. ¿Qué principio se incumple y qué técnica cita Learn?","o":["Transparency; añadir logs","Fairness; probar con muestras demográficas equilibradas y monitorizar el rendimiento por segmentos","Inclusiveness; traducir la interfaz","Reliability; añadir reintentos"],"a":1,"e":"Fairness = evitar impactos distintos en grupos en situación similar."},
-  {"t":"mc","tema":"Casos prácticos","ref":"como-aplicarlos-a-copilot","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Una herramienta interna con IA solo funciona con conexión rápida y en inglés, y deja fuera a la oficina rural de Galicia. ¿Qué principio está en juego?","o":["Fairness","Inclusiveness","Accountability","Privacy and security"],"a":1,"e":"Learn cita idiomas y dialectos locales y el funcionamiento con poca conectividad como parte de Inclusiveness."},
-  {"t":"mc","tema":"Casos prácticos","ref":"los-seis-principios-de-microsoft-y-github","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Tu equipo cifra en tránsito y en reposo los datos de un sistema de IA, solo recoge los imprescindibles y los seudonimiza. ¿Qué principio aplica?","o":["Transparency","Privacy and security","Reliability and safety","Inclusiveness"],"a":1,"e":"Minimizar, anonimizar y cifrar son prácticas de Privacy and security según Learn."},
-  {"t":"mc","tema":"Casos prácticos","ref":"los-seis-principios-de-microsoft-y-github","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Un auditor pide poder reconstruir por qué un sistema de IA tomó una decisión. Añadís logging, informes y documentación del modelo. ¿Qué principio refuerza?","o":["Transparency","Fairness","Inclusiveness","Reliability and safety"],"a":0,"e":"Transparency incluye explicar el sistema y permitir auditarlo."},
-  {"t":"mc","tema":"Accountability","ref":"trampas-tipicas-del-examen","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Un bug grave llega a producción en código sugerido por Copilot. ¿Quién es responsable según el principio de Accountability?","o":["GitHub, por haber sugerido el código","El proveedor del modelo","Las personas y la organización que lo aceptaron, revisaron y desplegaron","Nadie, era una sugerencia automática"],"a":2,"e":"\"People should be accountable for AI systems.\""},
-  {"t":"mc","tema":"Principios","ref":"los-seis-principios-de-microsoft-y-github","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai","q":"Según Learn, \"minimizar el daño físico, emocional y económico\" forma parte de...","o":["Fairness","Reliability and safety","Accountability","Inclusiveness"],"a":1,"e":"Safety = minimizar daños no intencionados. Reliability = comportamiento consistente."},
-  {"t":"multi","tema":"Copilot","ref":"como-aplicarlos-a-copilot","url":"https://docs.github.com/en/copilot/responsible-use","q":"¿Qué funciones de Copilot apoyan los principios de Transparency y Privacy and security? (Elige dos)","o":["Code referencing, que muestra el código público coincidente y su licencia","Content exclusions, que impiden usar archivos sensibles como contexto","El modo oscuro del IDE","El autocompletado de una sola línea"],"a":[0,1],"e":"Code referencing → Transparency. Content exclusions → Privacy and security."},
-  {"t":"mc","tema":"Validación","ref":"validar-y-operar-de-forma-responsable","url":"https://learn.microsoft.com/training/modules/github-copilot-code-agent/5-responsible-use-github-copilot-code-agent-github","q":"Copilot genera un endpoint sintácticamente correcto. Antes del merge, ¿qué práctica responsable falta si solo has comprobado que compila?","o":["Ninguna","Revisar seguridad (secretos, inyección), ejecutar tests y escaneos de vulnerabilidades e IP","Pedir a Copilot que lo apruebe","Cambiar de modelo"],"a":1,"e":"El código puede ser sintácticamente correcto e inseguro."},
-  {"t":"tf","tema":"Limitaciones","ref":"limitaciones-de-la-ia-generativa-en-codigo","url":"https://docs.github.com/en/copilot/responsible-use","q":"La calidad de Copilot puede ser menor en lenguajes o estructuras poco comunes, y su idioma principal es el inglés.","a":true,"e":"Es una limitación documentada: la calidad depende de lo bien representado que esté el lenguaje."},
-  {"t":"mc","tema":"Mitigación","ref":"riesgos-y-mitigacion-segun-learn","url":"https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks","q":"Según Learn, ¿qué riesgo se asocia directamente a que un sistema tome decisiones difíciles de interpretar?","o":["Más coste de cómputo","Falta de transparencia y responsabilidad (accountability)","Peor rendimiento en móviles","Incompatibilidad de licencias"],"a":1,"e":"Por eso la transparencia es a la vez un principio y una estrategia de mitigación."}
+ {
+  "t": "match",
+  "tema": "Principios",
+  "ref": "los-seis-principios-de-microsoft-y-github",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Empareja cada principio con su definición literal en Learn.",
+  "p": [
+   [
+    "Fairness",
+    "AI systems should treat all people fairly"
+   ],
+   [
+    "Inclusiveness",
+    "AI systems should empower everyone and engage people"
+   ],
+   [
+    "Transparency",
+    "AI systems should be understandable"
+   ],
+   [
+    "Accountability",
+    "People should be accountable for AI systems"
+   ]
+  ],
+  "e": "Faltan Reliability and safety (perform reliably and safely) y Privacy and security (be secure and respect privacy)."
+ },
+ {
+  "t": "mc",
+  "tema": "Definición",
+  "ref": "que-es-la-ia-responsable",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks",
+  "q": "¿Cuál es la definición de Responsible AI que da Learn?",
+  "o": [
+   "Un conjunto de leyes que regulan la IA",
+   "Un enfoque para desarrollar, evaluar y desplegar sistemas de IA de forma segura, fiable y ética",
+   "Una certificación obligatoria para usar Copilot",
+   "Un filtro que bloquea contenido tóxico"
+  ],
+  "a": 1,
+  "e": "\"An approach to developing, assessing, and deploying AI systems in a safe, trustworthy, and ethical way.\""
+ },
+ {
+  "t": "multi",
+  "tema": "Mitigación",
+  "ref": "riesgos-y-mitigacion-segun-learn",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks",
+  "q": "¿Qué estrategias de mitigación de riesgos de la IA propone Learn? (Elige tres)",
+  "o": [
+   "Marcos de gobierno sólidos",
+   "Transparencia en los procesos de IA",
+   "Supervisión humana",
+   "Usar siempre el modelo más grande disponible"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "Gobierno, transparencia y supervisión humana."
+ },
+ {
+  "t": "mc",
+  "tema": "Casos prácticos",
+  "ref": "como-aplicarlos-a-copilot",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Un modelo de concesión de préstamos generado con ayuda de Copilot rechaza más solicitudes de un código postal concreto, con perfiles financieros equivalentes. ¿Qué principio se incumple y qué técnica cita Learn?",
+  "o": [
+   "Transparency; añadir logs",
+   "Fairness; probar con muestras demográficas equilibradas y monitorizar el rendimiento por segmentos",
+   "Inclusiveness; traducir la interfaz",
+   "Reliability; añadir reintentos"
+  ],
+  "a": 1,
+  "e": "Fairness = evitar impactos distintos en grupos en situación similar."
+ },
+ {
+  "t": "mc",
+  "tema": "Casos prácticos",
+  "ref": "como-aplicarlos-a-copilot",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Una herramienta interna con IA solo funciona con conexión rápida y en inglés, y deja fuera a la oficina rural de Galicia. ¿Qué principio está en juego?",
+  "o": [
+   "Fairness",
+   "Inclusiveness",
+   "Accountability",
+   "Privacy and security"
+  ],
+  "a": 1,
+  "e": "Learn cita idiomas y dialectos locales y el funcionamiento con poca conectividad como parte de Inclusiveness."
+ },
+ {
+  "t": "mc",
+  "tema": "Casos prácticos",
+  "ref": "los-seis-principios-de-microsoft-y-github",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Tu equipo cifra en tránsito y en reposo los datos de un sistema de IA, solo recoge los imprescindibles y los seudonimiza. ¿Qué principio aplica?",
+  "o": [
+   "Transparency",
+   "Privacy and security",
+   "Reliability and safety",
+   "Inclusiveness"
+  ],
+  "a": 1,
+  "e": "Minimizar, anonimizar y cifrar son prácticas de Privacy and security según Learn."
+ },
+ {
+  "t": "mc",
+  "tema": "Casos prácticos",
+  "ref": "los-seis-principios-de-microsoft-y-github",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Un auditor pide poder reconstruir por qué un sistema de IA tomó una decisión. Añadís logging, informes y documentación del modelo. ¿Qué principio refuerza?",
+  "o": [
+   "Transparency",
+   "Fairness",
+   "Inclusiveness",
+   "Reliability and safety"
+  ],
+  "a": 0,
+  "e": "Transparency incluye explicar el sistema y permitir auditarlo."
+ },
+ {
+  "t": "mc",
+  "tema": "Accountability",
+  "ref": "trampas-tipicas-del-examen",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Un bug grave llega a producción en código sugerido por Copilot. ¿Quién es responsable según el principio de Accountability?",
+  "o": [
+   "GitHub, por haber sugerido el código",
+   "El proveedor del modelo",
+   "Las personas y la organización que lo aceptaron, revisaron y desplegaron",
+   "Nadie, era una sugerencia automática"
+  ],
+  "a": 2,
+  "e": "\"People should be accountable for AI systems.\""
+ },
+ {
+  "t": "mc",
+  "tema": "Principios",
+  "ref": "los-seis-principios-de-microsoft-y-github",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/3-six-principles-of-responsible-ai",
+  "q": "Según Learn, \"minimizar el daño físico, emocional y económico\" forma parte de...",
+  "o": [
+   "Fairness",
+   "Reliability and safety",
+   "Accountability",
+   "Inclusiveness"
+  ],
+  "a": 1,
+  "e": "Safety = minimizar daños no intencionados. Reliability = comportamiento consistente."
+ },
+ {
+  "t": "multi",
+  "tema": "Copilot",
+  "ref": "como-aplicarlos-a-copilot",
+  "url": "https://docs.github.com/en/copilot/responsible-use",
+  "q": "¿Qué funciones de Copilot apoyan los principios de Transparency y Privacy and security? (Elige dos)",
+  "o": [
+   "Code referencing, que muestra el código público coincidente y su licencia",
+   "Content exclusions, que impiden usar archivos sensibles como contexto",
+   "El modo oscuro del IDE",
+   "El autocompletado de una sola línea"
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "e": "Code referencing → Transparency. Content exclusions → Privacy and security."
+ },
+ {
+  "t": "mc",
+  "tema": "Validación",
+  "ref": "validar-y-operar-de-forma-responsable",
+  "url": "https://learn.microsoft.com/training/modules/github-copilot-code-agent/5-responsible-use-github-copilot-code-agent-github",
+  "q": "Copilot genera un endpoint sintácticamente correcto. Antes del merge, ¿qué práctica responsable falta si solo has comprobado que compila?",
+  "o": [
+   "Ninguna",
+   "Revisar seguridad (secretos, inyección), ejecutar tests y escaneos de vulnerabilidades e IP",
+   "Pedir a Copilot que lo apruebe",
+   "Cambiar de modelo"
+  ],
+  "a": 1,
+  "e": "El código puede ser sintácticamente correcto e inseguro."
+ },
+ {
+  "t": "tf",
+  "tema": "Limitaciones",
+  "ref": "limitaciones-de-la-ia-generativa-en-codigo",
+  "url": "https://docs.github.com/en/copilot/responsible-use",
+  "q": "La calidad de Copilot puede ser menor en lenguajes o estructuras poco comunes, y su idioma principal es el inglés.",
+  "a": true,
+  "e": "Es una limitación documentada: la calidad depende de lo bien representado que esté el lenguaje."
+ },
+ {
+  "t": "mc",
+  "tema": "Mitigación",
+  "ref": "riesgos-y-mitigacion-segun-learn",
+  "url": "https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/2-manage-ai-risks",
+  "q": "Según Learn, ¿qué riesgo se asocia directamente a que un sistema tome decisiones difíciles de interpretar?",
+  "o": [
+   "Más coste de cómputo",
+   "Falta de transparencia y responsabilidad (accountability)",
+   "Peor rendimiento en móviles",
+   "Incompatibilidad de licencias"
+  ],
+  "a": 1,
+  "e": "Por eso la transparencia es a la vez un principio y una estrategia de mitigación."
+ },
+ {
+  "t": "mc",
+  "tema": "Casos prácticos",
+  "ref": "casos-practicos-de-uso-responsable",
+  "url": "https://docs.github.com/en/copilot/responsible-use",
+  "q": "Copilot propone añadir `logger.info(f\"token={jwt}\")` para depurar un fallo de login. ¿Qué haces?",
+  "o": [
+   "Aceptarlo: es solo para depurar",
+   "Rechazarlo o cambiarlo para registrar solo datos no sensibles (id de petición, estado)",
+   "Aceptarlo si el repo es privado",
+   "Aceptarlo y borrar los logs la semana siguiente"
+  ],
+  "a": 1,
+  "e": "Registrar tokens expone credenciales. Revisar y ajustar las sugerencias es parte del principio de privacidad y seguridad."
+ },
+ {
+  "t": "mc",
+  "tema": "Casos prácticos",
+  "ref": "casos-practicos-de-uso-responsable",
+  "url": "https://docs.github.com/en/copilot/responsible-use",
+  "q": "Un responsable de producto pregunta si el código de Copilot \"ya viene probado\". ¿Qué respuesta es responsable?",
+  "o": [
+   "Sí, Copilot valida su código",
+   "Copilot acelera el trabajo, pero puede equivocarse: todo pasa por revisión y tests, y las personas siguen siendo responsables",
+   "Solo con el plan Enterprise",
+   "Sí, si se usa Agent mode"
+  ],
+  "a": 1,
+  "e": "Comunicar las limitaciones con claridad forma parte de la transparencia y la responsabilidad (accountability)."
+ },
+ {
+  "t": "tf",
+  "tema": "Casos prácticos",
+  "ref": "casos-practicos-de-uso-responsable",
+  "url": "https://docs.github.com/en/copilot/responsible-use",
+  "q": "Los filtros de contenido de Copilot detectan y corrigen los errores de lógica del código sugerido.",
+  "a": false,
+  "e": "Los filtros se centran en contenido dañino u ofensivo. La corrección del código es responsabilidad tuya (revisión y tests)."
+ }
 ]

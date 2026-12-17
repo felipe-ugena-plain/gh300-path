@@ -77,6 +77,20 @@ Pide a Copilot que actúe como un experto concreto para obtener código más esp
 
 - La ventana de contexto es limitada. Learn recomienda **dividir los problemas complejos** en consultas pequeñas y aportar **solo los fragmentos relevantes**.
 
+## Prompts para casos concretos
+
+> Fuente: [GitHub Docs: Prompt engineering for Copilot Chat](https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering)
+
+| Objetivo | Qué incluir en el prompt |
+|---|---|
+| **SQL** | Dialecto (PostgreSQL, T-SQL...), esquema (tablas y columnas) y **consultas parametrizadas** |
+| **Evitar APIs inventadas** | Librería **y versión exacta**; "usa solo APIs documentadas y dilo si no estás seguro" |
+| **Salida para CI** | Formato exacto: "devuelve **solo JSON válido** con este esquema, sin texto adicional" |
+| **Logs y privacidad** | Qué registrar (id de petición, estado) y qué **nunca** (tokens, contraseñas, PII) |
+| **Refactor acotado** | Selecciona la función (`#selection`) y di **qué no debe cambiar** (firma, comportamiento) |
+| **Plan antes que código** | "Describe los pasos, riesgos y rollback; **no escribas código todavía**" (o `/plan`) |
+| **Secretos** | Leer de variables de entorno o de un gestor de secretos; nada de credenciales en el código |
+
 ## Trampas típicas del examen
 
 - 4 S: **Single, Specific, Short, Surround**. "Surround" = **nombres descriptivos y archivos relacionados abiertos**.

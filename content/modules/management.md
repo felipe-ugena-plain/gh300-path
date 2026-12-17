@@ -123,6 +123,14 @@ octo-repo:
   - `POST`/`DELETE /orgs/{org}/copilot/billing/selected_users` (y `selected_teams`);
   - un seat retirado queda en **pending cancellation** hasta el final del ciclo de facturación.
 
+### Knowledge bases: retiradas
+
+> Fuente: [GitHub Changelog: sunset de knowledge bases](https://github.blog/changelog/2025-08-20-sunset-notice-copilot-knowledge-bases/)
+
+- Las **knowledge bases** de Copilot Enterprise (documentación Markdown de varios repos como contexto del chat) se **retiraron el 1 de noviembre de 2025**.
+- Las **sustituyen los Copilot Spaces**, y GitHub ofreció una conversión de knowledge bases a Spaces.
+- Learn y muchos mocks todavía las mencionan. Si una pregunta las nombra, piensa en **contexto curado para el chat**, que hoy se hace con Spaces.
+
 ## Trampas típicas del examen
 
 - **Indemnización de IP** = Business/Enterprise **y** código público en **Block**.

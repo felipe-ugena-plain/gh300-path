@@ -267,5 +267,84 @@
   ],
   "a": 1,
   "e": "Es una de las salvaguardas contra escalada de privilegios."
+ },
+ {
+  "t": "mc",
+  "tema": "Qué delegar",
+  "ref": "que-tareas-no-delegar-github-docs",
+  "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+  "q": "Según GitHub Docs, ¿qué tarea encaja MEJOR para asignar al cloud agent?",
+  "o": [
+   "Responder a un incidente de producción en curso",
+   "Mejorar la accesibilidad de un formulario siguiendo criterios claros",
+   "Rediseñar la autenticación de toda la plataforma",
+   "Una refactorización que afecta a varios repositorios"
+  ],
+  "a": 1,
+  "e": "Accesibilidad, bugs, UI, tests, documentación y deuda técnica encajan bien. Incidentes, autenticación y cambios entre repos son tareas que conviene hacer uno mismo."
+ },
+ {
+  "t": "multi",
+  "tema": "Qué delegar",
+  "ref": "que-tareas-no-delegar-github-docs",
+  "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+  "q": "¿Qué tipos de tarea recomienda GitHub Docs NO delegar al cloud agent? (elige todas las correctas)",
+  "o": [
+   "Tareas sensibles que tocan PII o autenticación",
+   "Tareas ambiguas con requisitos poco claros",
+   "Tareas en las que quieres aprender el problema a fondo",
+   "Aumentar la cobertura de tests de un módulo"
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "e": "Docs: evitar tareas complejas o amplias, sensibles o críticas, ambiguas y de aprendizaje. La cobertura de tests encaja bien."
+ },
+ {
+  "t": "mc",
+  "tema": "Iterar",
+  "ref": "iterar-e-instrucciones-github-docs",
+  "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+  "q": "Quieres dejar cinco comentarios en el PR del agente. ¿Cuál es la práctica recomendada?",
+  "o": [
+   "Publicar cada comentario por separado para que empiece antes",
+   "Agruparlos con \"Start a review\" en lugar de comentarios sueltos",
+   "Cerrar el PR y abrir un issue nuevo",
+   "Editar directamente la rama del agente"
+  ],
+  "a": 1,
+  "e": "Docs: agrupa el feedback con \"Start a review\" para que el agente lo procese junto."
+ },
+ {
+  "t": "mc",
+  "tema": "Instrucciones",
+  "ref": "iterar-e-instrucciones-github-docs",
+  "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+  "q": "Una organización define instrucciones a nivel de org y un repo tiene su `.github/copilot-instructions.md` con una indicación que contradice la de la org. ¿Cuál prevalece para el agente?",
+  "o": [
+   "La de la organización",
+   "La del repositorio",
+   "La más reciente",
+   "Ninguna: el agente se detiene"
+  ],
+  "a": 1,
+  "e": "Docs: las instrucciones del repositorio tienen prioridad sobre las de la organización."
+ },
+ {
+  "t": "mc",
+  "tema": "Instrucciones",
+  "ref": "iterar-e-instrucciones-github-docs",
+  "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+  "q": "¿Cuál de estos archivos NO aparece en Docs como fuente de instrucciones del cloud agent?",
+  "o": [
+   "`AGENTS.md`",
+   "`.github/copilot-instructions.md`",
+   "`/CLAUDE.md`",
+   "`.copilotignore`"
+  ],
+  "a": 3,
+  "e": "El agente lee copilot-instructions.md, *.instructions.md, AGENTS.md, /CLAUDE.md y /GEMINI.md. No existe un `.copilotignore`: las exclusiones se configuran en ajustes."
  }
 ]

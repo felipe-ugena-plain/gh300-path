@@ -103,6 +103,22 @@ Objetivos del módulo oficial:
 | Varios fallos o más contexto | **`/fixTestFailure`** |
 | Ejecutar, diagnosticar y arreglar en varios archivos | **Agent** |
 
+## Patrones de testing con Copilot
+
+> Fuentes: [Learn, unidad 3](https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/3-generate-unit-tests-chat-view) y [unidad 4](https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/4-plan-automate-tests-using-agents)
+
+- **TDD (red → green → refactor):**
+  1. pide a Copilot un test que **falle** a partir del requisito y revísalo;
+  2. pide la **implementación mínima** para que pase;
+  3. **refactoriza** con los tests en verde.
+- **Tests parametrizados (*table-driven*):** di el mecanismo del framework (por ejemplo `[Theory]` + `[InlineData]` en xUnit, o `@pytest.mark.parametrize`) y da la **tabla de casos** (entradas y resultado esperado).
+- **Given/When/Then antes de implementar:**
+  - usa **Ask o Plan** para que proponga los escenarios a partir de los criterios de aceptación;
+  - revísalos;
+  - después pasa a Agent.
+- **Tests inestables (*flaky*):** no los reintentes ni los desactives sin más. Busca el **no determinismo**: reloj, aleatoriedad, orden, red o estado compartido. Hazlos deterministas (reloj simulado, semilla, aislar dependencias) y pide a Copilot que te ayude a encontrar la causa.
+- **Cobertura ≠ calidad:** mucha cobertura con aserciones débiles no prueba nada. Revisa **qué** se comprueba.
+
 ## Trampas típicas del examen
 
 - Proyecto sin tests → **`/setupTests`**. Generar tests → **`/tests`**. Arreglar fallos → **Fix Test Failure** o **`/fixTestFailure`**.

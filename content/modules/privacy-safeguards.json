@@ -234,5 +234,59 @@
   "q": "Copilot code review en GitHub.com se salta los archivos excluidos.",
   "a": true,
   "e": "Los archivos excluidos no se revisan."
+ },
+ {
+  "t": "mc",
+  "tema": "Exclusiones",
+  "ref": "content-exclusion-frente-a-gitignore-y-code-referencing",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "Un equipo añade `secrets/` al `.gitignore` y da por hecho que Copilot ya no usará esos archivos como contexto. ¿Qué es correcto?",
+  "o": [
+   "Es correcto: Copilot respeta el .gitignore como exclusión",
+   ".gitignore controla qué rastrea Git; para Copilot hay que configurar content exclusion",
+   "Solo funciona si el repo es privado",
+   "Hay que añadirlo también a copilot-instructions.md"
+  ],
+  "a": 1,
+  "e": ".gitignore no es una función de Copilot. Content exclusion es el mecanismo que impide que Copilot lea contenido como contexto."
+ },
+ {
+  "t": "mc",
+  "tema": "Exclusiones",
+  "ref": "content-exclusion-frente-a-gitignore-y-code-referencing",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "Alguien con rol **Maintain** en un repo quiere cambiar las rutas excluidas de Copilot. ¿Qué puede hacer?",
+  "o": [
+   "Editarlas libremente",
+   "Verlas, pero no editarlas",
+   "Nada: ni verlas",
+   "Editarlas solo para su usuario"
+  ],
+  "a": 1,
+  "e": "Docs: Maintain puede ver pero no editar. Gestionan las exclusiones los administradores del repo y los propietarios de la organización o de la enterprise."
+ },
+ {
+  "t": "mc",
+  "tema": "Exclusiones",
+  "ref": "content-exclusion-frente-a-gitignore-y-code-referencing",
+  "url": "https://docs.github.com/en/copilot/concepts/completions/code-referencing",
+  "q": "¿Qué diferencia hay entre content exclusion y la política \"Suggestions matching public code\"?",
+  "o": [
+   "Son la misma función con dos nombres",
+   "Exclusion controla qué entra a Copilot como contexto; la política de código público controla qué sugerencias se muestran",
+   "Exclusion actúa sobre la salida y la política sobre la entrada",
+   "Ambas borran archivos del repositorio"
+  ],
+  "a": 1,
+  "e": "Content exclusion = entrada (contexto). Suggestions matching public code / code referencing = salida (sugerencias que coinciden con código público)."
+ },
+ {
+  "t": "tf",
+  "tema": "Exclusiones",
+  "ref": "content-exclusion-frente-a-gitignore-y-code-referencing",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+  "q": "Content exclusion sustituye a los permisos del sistema operativo y otros controles de acceso.",
+  "a": false,
+  "e": "Docs: \"Content exclusion is not a substitute for operating-system permissions or other access controls\", y los agentes pueden no detectar accesos indirectos."
  }
 ]
